@@ -1,5 +1,5 @@
 ---
-title: "Use Case: Intelligent Cold Chain Logistics"
+title: "Intelligent Cold Chain Logistics"
 slug: "intelligent-cold-chain-logistics"
 showBack: true
 ---

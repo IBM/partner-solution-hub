@@ -1,5 +1,5 @@
 ---
-title: "Use Case: FinOps Intelligence"
+title: "FinOps Intelligence"
 slug: "finops-intelligence"
 showBack: true
 ---

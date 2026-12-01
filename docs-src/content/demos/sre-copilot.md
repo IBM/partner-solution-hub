@@ -1,5 +1,5 @@
 ---
-title: "Use Case: SRE Copilot"
+title: "SRE Copilot"
 slug: "sre-copilot"
 showBack: true
 ---

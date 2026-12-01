@@ -1,5 +1,5 @@
 ---
-title: "Use Case: IBM Bob inside Slack"
+title: "IBM Bob inside Slack"
 slug: "ibm-bob-inside-slack"
 showBack: true
 ---

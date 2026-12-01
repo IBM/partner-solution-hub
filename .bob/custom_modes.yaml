@@ -361,7 +361,7 @@ customModes:
       (replace <slug> and <name>):
 
         ---
-        title: "Use Case: <name>"
+        title: "<name>"
         slug: "<slug>"
         showBack: true
         ---
