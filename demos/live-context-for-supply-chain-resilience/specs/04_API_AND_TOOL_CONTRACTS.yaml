@@ -127,7 +127,7 @@ read_tools:
       work_package_id: string
       material_id: string
     output:
-      profile: SupplyChainResilienceProfile
+      profile:                       # SupplyChainResilienceProfile
         work_package_id: string
         material_id: string
         requirement_id: string
@@ -160,7 +160,7 @@ read_tools:
       material_id: string
     output:
       material_id: string
-      entries: list[AvlEntryResponse]
+      entries:                       # list[AvlEntryResponse]
         # per entry:
         supplier_id: string
         supplier_name: string
@@ -671,17 +671,20 @@ scoring:
 
   hard_constraints:
     TRANSFER:
-      - "source.available >= required_quantity"
-      - "source.next_known_requirement_date not jeopardised by transfer"
+      rules:
+        - "source.available >= required_quantity"
+        - "source.next_known_requirement_date not jeopardised by transfer"
       error_code: INSUFFICIENT_INVENTORY
 
     ALTERNATE_SUPPLIER:
-      - "supplier.approved == true"
-      - "supplier has no blocking constraint"
+      rules:
+        - "supplier.approved == true"
+        - "supplier has no blocking constraint"
       error_code: SUPPLIER_CONSTRAINED
 
     SUBSTITUTE:
-      - "engineering evidence present for substitute material"
+      rules:
+        - "engineering evidence present for substitute material"
       error_code: NO_ENGINEERING_EVIDENCE
 
 
