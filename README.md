@@ -4,7 +4,7 @@ This GitHub repo contains the Github Pages website plus source code of all demos
 Partner Solution Hub hosts a broad selection of enterprise applications built using the [IBM Building Blocks](https://ibm-self-serve-assets.github.io/building-blocks-docs/) and its companion [skills for IBM Bob](https://ibm-self-serve-assets.github.io/building-blocks-docs/ibm-bob/skills/).
 
 # Explore Partner Solution HubDemos
-Visit the [Partner Solution Hubdemo exploration site](https://ibm.github.io/partner-solution-hub) to browse the demos by Building Block and use case plus engage with hosted version of the demos.
+Visit the [Partner Solution Hub](https://ibm.github.io/partner-solution-hub) to browse the demos by Building Block and use case plus engage with hosted version of the demos.
 
 <a href="https://ibm.github.io/partner-solution-hub">
   <kbd>
