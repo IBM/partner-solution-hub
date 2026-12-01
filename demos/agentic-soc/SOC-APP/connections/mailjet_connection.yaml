@@ -1,0 +1,15 @@
+#
+# ################## Copyright IBM Corp. 2026, All Rights Reserved.
+# # SPDX-License-Identifier: Apache-2.0#################
+#
+spec_version: v1
+kind: connection
+app_id: soc-mailjet
+environments:
+  draft:
+    type: team
+    kind: key_value
+  live:
+    type: team
+    kind: key_value
+

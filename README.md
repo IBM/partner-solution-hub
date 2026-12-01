@@ -1,78 +1,42 @@
-<!-- This should be the location of the title of the repository, normally the short name -->
-# repo-template
+# Partner Solution Hub
+This GitHub repo contains source code for all demos hosted in Partner Solution Hub.  
 
-<!-- Build Status, is a great thing to have at the top of your repository, it shows that you take your CI/CD as first class citizens -->
-<!-- [![Build Status](https://travis-ci.org/jjasghar/ibm-cloud-cli.svg?branch=master)](https://travis-ci.org/jjasghar/ibm-cloud-cli) -->
+Partner Solution Hub hosts a broad selection of enterprise applications built using the [IBM Building Blocks](https://ibm-self-serve-assets.github.io/building-blocks-docs/) and its companion [skills for IBM Bob](https://ibm-self-serve-assets.github.io/building-blocks-docs/ibm-bob/skills/).
 
-<!-- Not always needed, but a scope helps the user understand in a short sentance like below, why this repo exists -->
-## Scope
+# Explore Partner Solution HubDemos
+Visit the [Partner Solution Hubdemo exploration site](https://ibm.github.io/partner-solution-hub) to browse the demos by Building Block and use case plus engage with hosted version of the demos.
 
-The purpose of this project is to provide a template for new open source repositories.
+<a href="https://ibm.github.io/partner-solution-hub">
+  <kbd>
+    <img src="https://github.com/IBM/partner-solution-hub/blob/main/docs-src/assets/images/psh_screenshot.png" width="850">
+  </kbd>
+</a>
 
-<!-- A more detailed Usage or detailed explaination of the repository here -->
-## Usage
+## Contributing In General
+Our project welcomes external contributions. If you have an itch, please feel free to scratch it.
 
-This repository contains some example best practices for open source repositories:
+To contribute code or documentation, please submit a [pull request](https://github.com/IBM/partner-solution-hub/pulls).
 
-* [LICENSE](LICENSE)
-* [README.md](README.md)
-* [CONTRIBUTING.md](CONTRIBUTING.md)
-* [MAINTAINERS.md](MAINTAINERS.md)
-* [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-<!-- A Changelog allows you to track major changes and things that happen, https://github.com/github-changelog-generator/github-changelog-generator can help automate the process -->
-* [CHANGELOG.md](CHANGELOG.md)
+A good way to familiarize yourself with the codebase and contribution process is to look for and tackle low-hanging fruit in the [issue tracker](https://github.com/IBM/partner-solution-hub/issues). Before embarking on a more ambitious contribution, please quickly [get in touch](#communication) with us.
 
-> These are optional
+**Note: We appreciate your effort, and want to avoid a situation where a contribution requires extensive rework (by you or by us), sits in backlog for a long time, or cannot be accepted at all!**
 
-<!-- The following are OPTIONAL, but strongly suggested to have in your repository. -->
-* [dco.yml](.github/dco.yml) - This enables DCO bot for you, please take a look https://github.com/probot/dco for more details.
-* [travis.yml](.travis.yml) - This is a example `.travis.yml`, please take a look https://docs.travis-ci.com/user/tutorial/ for more details.
+### Proposing new features
 
-These may be copied into a new or existing project to make it easier for developers not on a project team to collaborate.
+If you would like to implement a new feature, please [raise an issue](https://github.com/IBM/partner-solution-hub/issues) before sending a pull request so the feature can be discussed. This is to avoid you wasting your valuable time working on a feature that the project developers are not interested in accepting into the code base.
 
-<!-- A notes section is useful for anything that isn't covered in the Usage or Scope. Like what we have below. -->
-## Notes
+### Fixing bugs
 
-**NOTE: While this boilerplate project uses the Apache 2.0 license, when
-establishing a new repo using this template, please use the
-license that was approved for your project.**
+If you would like to fix a bug, please [raise an issue](https://github.com/IBM/partner-solution-hub/issues) before sending a pull request so it can be tracked.
 
-**NOTE: This repository has been configured with the [DCO bot](https://github.com/probot/dco).
-When you set up a new repository that uses the Apache license, you should
-use the DCO to manage contributions. The DCO bot will help enforce that.
-Please contact one of the IBM GH Org stewards.**
+## Legal
 
-<!-- Questions can be useful but optional, this gives you a place to say, "This is how to contact this project maintainers or create PRs -->
-If you have any questions or issues you can create a new [issue here][issues].
+Each source file must include a license header for the Apache Software License 2.0. Using the SPDX format is the simplest approach. e.g.
 
-Pull requests are very welcome! Make sure your patches are well tested.
-Ideally create a topic branch for every separate change you make. For
-example:
-
-1. Fork the repo
-2. Create your feature branch (`git checkout -b my-new-feature`)
-3. Commit your changes (`git commit -am 'Added some feature'`)
-4. Push to the branch (`git push origin my-new-feature`)
-5. Create new Pull Request
-
-## License
-
-All source files must include a Copyright and License header. The SPDX license header is 
-preferred because it can be easily scanned.
-
-If you would like to see the detailed LICENSE click [here](LICENSE).
-
-```text
-#
-# Copyright IBM Corp. {Year project was created} - {Current Year}
-# SPDX-License-Identifier: Apache-2.0
-#
 ```
-## Authors
+/*
+Copyright IBM Corp. 2026, All Rights Reserved.
 
-Optionally, you may include a list of authors, though this is redundant with the built-in
-GitHub list of contributors.
-
-- Author: New OpenSource IBMer <new-opensource-ibmer@ibm.com>
-
-[issues]: https://github.com/IBM/repo-template/issues/new
+SPDX-License-Identifier: Apache-2.0
+*/
+```

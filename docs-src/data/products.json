@@ -1,0 +1,141 @@
+{
+    "HashiCorp Vault" : {
+        "url" : "https://www.hashicorp.com/en/products/vault",
+        "image" : "hashicorp-vault.svg"
+    },
+    "HashiCorp Vault Radar" : {
+        "url" : "https://www.hashicorp.com/en/products/vault/radar",
+        "image" : "hashicorp-vault-radar.svg"
+    },
+    "IBM Bob" : {
+        "url" : "https://bob.ibm.com/",
+        "image" : "ibm-bob.png"
+    },
+    "HashiCorp Terraform" : {
+        "url" : "https://developer.hashicorp.com/terraform",
+        "image" : "hashicorp-terraform.svg"
+    },
+    "IBM Apptio" : {
+        "url" : "https://www.ibm.com/products/apptio",
+        "image" : "apptio_logo.svg",
+        "is_name_image" : true
+    },
+    "IBM Cloud" : {
+        "url" : "http://cloud.ibm.com/",
+        "image" : "ibm-cloud.svg"
+    },
+    "Confluent Cloud" : {
+        "url" : "https://www.confluent.io/confluent-cloud/",
+        "image" : "confluent-cloud.svg"
+    },
+    "IBM Confluent" : {
+        "url" : "https://www.ibm.com/products/confluent",
+        "image" : "ibm-confluent.svg"
+    },
+    "IBM DataStax" : {
+        "url" : "https://www.ibm.com/products/datastax",
+        "image" : "ibm-datastax.svg",
+        "is_name_image" : true
+    },
+    "IBM Instana" : {
+        "url" : "https://www.ibm.com/products/instana",
+        "image" : "ibm-instana.svg"
+    },
+    "IBM QRadar" : {
+        "url" : "https://www.ibm.com/products/qradar-siem",
+        "image" : "ibm-qradar.svg",
+        "isNameImage" : true
+    },
+    "IBM Turbonomic" : {
+        "url" : "https://www.ibm.com/products/turbonomic",
+        "image" : "ibm-turbonomic.svg"
+    },
+    "IBM watsonx.ai" : {
+        "url" : "https://www.ibm.com/products/watsonx-ai",
+        "image" : "ibm-watsonx-ai.svg"
+    },
+    "IBM watsonX.data" : {
+        "url" : "https://www.ibm.com/products/watsonx-data",
+        "image" : "ibm-watsonx-data.svg"
+    },
+    "IBM watsonX Orchestrate" : {
+        "url" : "https://www.ibm.com/products/watsonx-orchestrate",
+        "image" : "ibm-watsonx-orchestrate.svg"
+    },
+    "IBM watsonX Governance" : {
+        "url" : "https://www.ibm.com/products/watsonx-governance",
+        "image" : "ibm-watsonx-governance.svg"
+    },
+    "OpenSearch" : {
+        "url" : "https://opensearch.org/",
+        "image" : "opensearch.svg"
+    },
+    "Red Hat Ansible Automation Platform" : {
+        "url" : "https://www.redhat.com/en/technologies/management/ansible",
+        "image" : "red-hat-ansible-automation-platform.svg"
+    },
+    "Red Hat OpenShift" : {
+        "url" : "https://www.ibm.com/products/openshift",
+        "image" : "openshift-2.svg"
+    },
+    "IBM Maximo Application Suite" : {
+        "url" : "https://www.ibm.com/products/maximo/ai-asset-management",
+        "image" : "ibm-maximo-application-suite.svg"
+    },
+    "IBM Maximo Manage" : {
+        "url" : "https://www.ibm.com/products/maximo/asset-management",
+        "image" : "ibm-maximo-manage.svg"
+    },
+    "IBM COS" : {
+        "url" : "https://www.ibm.com/products/cloud-object-storage",
+        "image" : "ibm-cos.svg"
+    },
+    "IBM Cloud Object Storage" : {
+        "url" : "https://www.ibm.com/products/cloud-object-storage",
+        "image" : "ibm-cloud-object-storage.svg"
+    },
+    "IBM Cloud Code Engine" : {
+        "url" : "https://www.ibm.com/products/code-engine",
+        "image" : "ibm-cloud-code-engine.svg"
+    },
+    "IBM Security Verify" : {
+        "url" : "https://www.ibm.com/products/verify-identity",
+        "image" : "ibm-security-verify.svg"
+    },
+    "IBM Guardium Discover and Classify" : {
+        "url" : "https://www.ibm.com/products/guardium-insights/discover-classify",
+        "image" : "ibm-guardium-discover-and-classify.svg"
+    },
+    "IBM Guardium Data Protection" : {
+        "url" : "https://www.ibm.com/products/ibm-guardium-data-protection",
+        "image" : "ibm-guardium-data-protection.svg"
+    },
+    "IBM QRadar SIEM" : {
+        "url" : "https://www.ibm.com/products/qradar-siem",
+        "image" : "ibm-qradar-siem.svg"
+    },
+    "IBM OpenPages" : {
+        "url" : "https://www.ibm.com/products/openpages",
+        "image" : "ibm-openpages.svg"
+    },
+    "Database for MongoDB" : {
+        "url" : "https://www.ibm.com/products/databases-for-mongodb",
+        "image" : "ibm-cloud-database-for-mongodb.svg"
+    },
+    "IBM Maximo Manage" : {
+        "url" : "https://www.ibm.com/products/maximo",
+        "image" : "ibm-maximo-manage.svg"
+    },
+    "IBM Granite Time Series Models" : {
+        "url" : "https://www.ibm.com/granite/docs/models/time-series",
+        "image" : ""
+    },
+    "IBM Environmental Intelligence Suite" : {
+        "url" : "https://www.ibm.com/docs/en/environmental-intel-suite?topic=product-overview",
+        "image" : ""
+    },
+    "IBM Quantum Safe Explorer (QSE)" : {
+        "url" : "https://www.ibm.com/quantum/safe",
+        "image" : "ibm-quantum-safe-explorer.svg"
+    }
+}

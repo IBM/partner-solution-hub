@@ -1,0 +1,677 @@
+{
+  "demos": [
+    {
+      "name": "Intelligent Cold Chain Logistics",
+      "slug": "intelligent-cold-chain-logistics",
+      "products": ["IBM watsonX Orchestrate", "Red Hat OpenShift", "IBM Turbonomic", "IBM Instana"],
+      "buildingBlocks": ["ai.agents", "automation.optimize"],
+      "skills": ["agent", "apm-instana"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/smart-cold-chain-fleetops-phase1",
+      "workingDemoURL": "https://fleetops-fleetops-backend.dsce-us-south-1-cxf-8x16-2bef1f4b4097001da9502000c44fc2b2-0000.us-south.containers.appdomain.cloud/",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "fleetops-video-for-dsce.mp4", "thumbnail": "intelligent-cold-chain-logistics-2026.09_video_thumbnail.jpg" }],
+      "screenshots": ["home_page.png", "screenshot-01.png", "screenshot-02.png", "screenshot-03.png"],
+      "longDescription": "The Smart Cold-Chain Guardrail Platform is an enterprise-grade demo of AI-driven logistics intelligence applied to pharmaceutical fleet operations. It uses a Python simulation engine to model a fleet of 10 refrigerated trucks — each with simulated GPS co-ordinates, temperature telemetry, cargo manifests, and route waypoints — transporting temperature-sensitive goods (vaccines, perishables) against regulatory thresholds (-18 °C frozen / 2–8 °C pharmaceutical). All data is surfaced through an IBM Carbon Design System dashboard with three operator personas: FleetOps Manager, SRE, and Driver.\n\nWhen a simulated cooling incident is detected — either by the IBM Granite TimeSeries TTM-R2 forecasting service (predicting breach risk up to 96 steps ahead, zero-shot) or by a simulated temperature spike — the platform triggers an autonomous 5-agent pipeline in IBM watsonx Orchestrate: a Weather Advisor scores route-segment severity, a Station Agent finds emergency-cooling facilities within radius, a Route Optimization Agent ranks alternative routes, a Decision Agent produces a risk score (0–100) with financial analysis, and a Notification Agent dispatches a WhatsApp alert via Twilio. The SRE persona monitors infrastructure health via IBM Instana APM and IBM Turbonomic auto-scaling — all deployed on Red Hat OpenShift.",
+      "shortDescription": "Experience how AI-driven logistics intelligence improves productivity of FleetOps managers, site reliability engineers and drivers responsible for day-to-day fleet operations delivering pharmaceutical under strict cold chain storage requirements.",
+      "architecture": "architecture.png",
+      "extrasBoxUrl": "https://ibm.box.com/s/p02og23ax9ltq27kcgah7evmgl6n0ulf",
+      "architecture_description": "The demo is built on four interconnected layers, all deployed on Red Hat OpenShift. The Python FastAPI fleetops-backend serves as both the simulation engine and the orchestration hub — it simulates a fleet of refrigerated pharma trucks with GPS coordinates, temperature telemetry, cargo manifests, and route waypoints, performs breach detection, and exposes an Agent Trigger endpoint. A companion IBM Granite TTM-R2 forecast service (forecast-backend) performs zero-shot 96-minute temperature predictions and feeds a WhatsApp/Twilio notification service. When a temperature breach is detected, the FleetOps Manager triggers the agentic workflow from the dashboard UI, which calls the backend's Agent Trigger endpoint; the backend then internally invokes IBM watsonx Orchestrate to run a sequential 5-agent pipeline: a Weather Advisor scores route-segment severity (CLEAR/MOD/SEVERE), a Station Agent locates nearby cold-storage facilities, a Route Optimizer ranks alternative routes, a Decision Agent produces a risk score (0–100) and selects one of four outcomes (EMERGENCY_REROUTE, CONTROLLED_REROUTE, CONTINUE, ABORT), and a Notification Agent dispatches a WhatsApp alert via Twilio. The agent decision is returned to the FleetOps dashboard for the logistics manager to evaluate — the front-end is a Node.js Express application built with IBM Carbon Design System that serves three operator personas — FleetOps Manager, SRE, and Driver — across tabs for Operations, Forecasting, Agents, Observe & Optimize, and Driver. Spanning all layers, IBM Instana collects APM traces and triggers breach alerts, while IBM Turbonomic auto-scales CPU and RAM on latency spikes and persists optimization action history.",
+      "release_date": "2026-09-01",
+      "isLive": true
+    },
+    {
+      "name": "Spec-Driven Development With IBM Bob",
+      "slug": "spec-driven-development-with-ibm-bob",
+      "products": ["IBM watsonX Orchestrate", "OpenSearch", "Red Hat OpenShift", "IBM Cloud", "HashiCorp Terraform"],
+      "buildingBlocks": ["ai.agents", "ai.engineering", "automation.operate", "automation.optimize", "data.pipelines", "data.lakehouse"],
+      "skills": ["agent", "data-streaming-confluent", "ibm-cloud", "infrastructure-as-code-terraform", "udi-opensearch"],
+      "workingDemoURL": "https://orbital-suppliers-orbital-suppliers.orbital-suppliers-2bef1f4b4097001da9502000c44fc2b2-0000.us-south.containers.appdomain.cloud/",
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/orbital-outfitters-code",
+      "architecture": "architecture.png",
+      "specificationsRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/orbital-outfitters-specs",
+      "specificationsFlow": "specs-flow.png",
+      "videos": [{ "cosFileName": "orbital-outfitters-sdd-v1.mp4", "thumbnail": "orbital_outfitters_sdd_video_thumbnail.jpg" }],
+      "screenshots": ["home_page.png", "agentic_search.png", "product_page.png", "cart_logged_in_full.png", "my_orders.png"],
+      "longDescription": "This demo is a use case wrapped within a use case.  The application's use case is a product ordering website for travelers needing supplies that can survive the rigors of space.  Travelers use agentic search (powered by OpenSearch) to research available products then use full shopping cart functionality.\n\nThis demo's primary use case is to educate partners on the power of Spec-Driven Development, which allowed IBM Bob to build the Orbital Suppliers using only natural language documents, UI design images, dataset requirements and backend endpoint APIs. This highlights how enterprise development teams build production quality solutions.  More up-front documentation and less interactive vibe coding.\n\nPartners can use the provided Specifications (in natural language not code) which IBM Bob can use to rebuild this entire demo.",
+      "shortDescription": "Build a production-ready application starting from use case specifications in natural language. With zero code, IBM Bob spawns a team of subagents that build, containerize then deploy an application to IBM Cloud in 15 mins.",
+      "architecture_description": "IBM Bob builds the website with a React frontend and a NodeJS Backend.  All product data is stored in Postgres with a subset of that product data embedded then stored into an OpenSearch vector db, which is used to power a product search agent is deployed into watsonX Orchestrate.  The web application is containerized then deployed to Red Hat OpenShift running on IBM Cloud.",
+      "release_date": "2026-09-01",
+      "isLive": true
+    },
+    {
+      "name": "Agentic Security Operations Center",
+      "slug": "agentic-security-operations-center",
+      "products": ["IBM watsonx Orchestrate", "IBM watsonx.ai", "IBM QRadar"],
+      "buildingBlocks": ["ai.agents", "automation.secure"],
+      "skills": ["agent-builder"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/agentic-soc",
+      "workingDemoURL": "https://agentic-soc-frontend.2fzgycrrx0uz.au-syd.codeengine.appdomain.cloud/",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "agentic_soc.mp4" }],
+      "screenshots": ["ApplicationUI-1.png", "ApplicationUI-2.png"],
+      "longDescription": "Automated agentic operations and predictive IOT analytics ensure refrigerated transport (cold-chain) operators can solve the increasing pressure to reduce spoilage, improve real-time visibility, ensure compliance, respond faster, and build customer trust.",
+      "shortDescription": "Security Operations Centers (SOCs) are under constant pressure to manage increasing cyber threats while operating with limited analyst capacity. The growing volume of alerts and manual triage processes slow incident response and increase operational risk. Organizations need an intelligent security operations platform that augments analysts and automates repetitive tasks.",
+      "architecture": "agentic_soc_architecture.png",
+      "release_date": "2026-10-30",
+      "isLive": true
+    },
+    {
+      "name": "NexusIQ - Intelligent Operations Platform",
+      "slug": "nexusiq-intelligent-operations-platform",
+      "products": ["IBM watsonX.data", "IBM DataStax", "IBM Confluent"],
+      "buildingBlocks": ["ai.agents", "data.streamhouse", "data.lakehouse"],
+      "skills": ["agent", "data-streaming-confluent"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/Unified_AI_Driven_Analytics_Platform",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "nexusiq_demo.mp4", "thumbnail": "nexusiq_demo_thumbnail.jpg" }],
+      "screenshots": ["screenshot-1.jpg", "screenshot-2.png"],
+      "longDescription": "Modern enterprises hold their most valuable operational knowledge in two completely disconnected worlds: structured records locked in databases and data warehouses, and unstructured institutional knowledge buried in runbooks, incident reports, and policy PDFs. Today, answering a single operational question — 'Why is this order delayed, and what should we do?' — requires an analyst to manually query multiple systems, search through documents, and correlate results before anyone can act. That process takes hours.\n\nThis demo collapses that time to under two seconds. It showcases a fully agentic architecture built on IBM watsonx.data as the unified query layer, with Apache Iceberg hosting all structured operational, analytics, and lakehouse data (covering orders, customers, warehouses, inventory, shipment events, and compensation policies). Unstructured content — four operational runbooks and two historical incident reports — is stored as vector embeddings in DataStax Astra DB or HCD, enabling semantic retrieval.\n\nA lightweight Python MCP (Model Context Protocol) server bridges the AI agent to both data worlds, exposing seven tools: SQL execution, vector search, and five schema-exploration helpers. An optional Confluent Kafka pipeline streams live orders into Iceberg with sub-500 ms end-to-end latency.\n\nThe entire system is orchestrated through IBM Bob — a VS Code AI assistant — using a custom 'AI Driven Analyst' mode that understands the demo schema, enforces correct tool selection, and formats answers for a live audience. The result is a demo that illustrates, in plain English, how structured facts and unstructured guidance combine into a single actionable insight: root cause, inventory reroute option, compensation amount, and runbook citation — all in one response.",
+      "shortDescription": "Answer complex questions about supply-chain operations in seconds by federating structured data with unstructured runbooks and incident notes",
+      "architecture": "architecture.png",
+      "release_date": "2026-09-01",
+      "isLive": true
+    },
+    {
+      "name": "AI Secret Management and Modernization",
+      "slug": "ai-secret-management-and-modernization",
+      "products": ["HashiCorp Vault Radar", "HashiCorp Vault"],
+      "buildingBlocks": ["automation.secure"],
+      "skills": ["non-human-identity-vault"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/hcp-vault-radar-foundations",
+      "workingDemoURL": "",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "ai-secret-management-and-modernization-video-1.mp4" }],
+      "screenshots": ["screenshot-01.png", "screenshot-02.png"],
+      "longDescription": "Organizations often inherit applications containing hardcoded credentials, API keys, service endpoints, and certificates embedded in source code or configuration files. This fragmented and manual approach increases the risk of credential exposure, makes rotation difficult, slows application modernization, and creates security and compliance challenges across development environments.\n\nThe solution uses HashiCorp Vault Radar to detect exposed secrets, IBM Bob to analyze findings and generate a secure remediation plan, and the Vault MCP Server to automate approved Vault operations. HashiCorp Vault centrally manages secrets and certificates while IBM Bob refactors the application to retrieve them securely at runtime, enabling policy-controlled access, simplified rotation, reduced developer effort, and modernization without embedding sensitive values in code.",
+      "shortDescription": "Detect exposed credentials, securely migrate them to centralized vaults, and automate remediation using AI — reducing risk and enabling secret rotation without code changes.",
+      "architecture_description": "The architecture begins with HashiCorp Vault Radar scanning the Git repository to identify exposed credentials and generate structured security findings. IBM Bob analyzes the application source code and scanner evidence, creates a remediation plan, and requests approved actions through the Vault MCP Server. HashiCorp Vault enforces authentication and access policies while securely managing application secrets in KV and issuing short-lived certificates through PKI. The modernized application uses a separate, read-only runtime identity to retrieve only the secrets required for execution. Centralized rotation updates secrets and certificates without modifying the application source code, while subsequent scans validate the improved security posture.",
+      "architecture": "architecture.png",
+      "extrasBoxUrl": "",
+      "release_date": "2026-09-12",
+      "isLive": true
+    },
+    {
+      "name": "Intelligent Asset Management Knowledge Hub with Maximo",
+      "slug": "intelligent-asset-management-knowledge-hub-with-bob-and-maximo",
+      "products": ["IBM watsonx.ai", "IBM Maximo Application Suite", "IBM COS"],
+      "buildingBlocks": ["ai.agents", "data.streamhouse", "data.pipelines"],
+      "skills": ["agent", "data-streaming-confluent", "rag-pipeline-builder"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/asset-management-knowledge-hub",
+      "workingDemoURL": "https://maximo-knowledge-hub.25flzevluudl.eu-de.codeengine.appdomain.cloud/",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{
+        "youTubeURL": "https://www.youtube.com/watch?v=Vo31nxBUcRw"
+      }],
+      "screenshots": ["home_page.png", "screenshot-01.png"],
+      "longDescription": "Asset-intensive operations depend on information distributed across asset records, maintenance history, work orders, procedures, and technical knowledge. Engineers and maintenance teams can spend valuable time searching different systems before they have enough context to diagnose an issue or plan the next action. The Asset Management Knowledge Hub demo presents a unified, conversational experience around asset knowledge for Oil & Gas and other asset-intensive industries.\n\nIBM Bob is used to build and integrate the experience with IBM Maximo so users can ask business questions in natural language and receive context grounded in asset-management information. The demo is positioned as a knowledge and decision-support layer rather than another system of record: Maximo remains the authoritative asset platform while the hub simplifies discovery and understanding for maintenance personas. The pattern can be extended to troubleshooting, work-order preparation, maintenance planning, reliability analysis, and technician enablement.",
+      "shortDescription": "Gives maintenance teams a single conversational entry point to asset and maintenance knowledge, reducing time spent searching systems and improving the speed of informed maintenance decisions.",
+      "architecture_description": "IBM Maximo acts as the authoritative source for asset-management context, while the Knowledge Hub provides a simplified conversational access layer built with IBM Bob. The integration retrieves relevant Maximo asset and maintenance information, brings it into the user conversation, and presents grounded answers or decision support to maintenance and reliability personas. The exact retrieval component and any additional runtime AI services should be confirmed from the original demo implementation before final catalog submission.",
+      "architecture": "architecture.png",
+      "extrasBoxUrl": "",
+      "release_date": "2026-09-10",
+      "isLive": true
+    },
+    {
+      "name": "Real-Time Seller Motivation — Streaming on IBM Confluent",
+      "slug": "real-time-seller-motivation-streaming-on-ibm-confluent",
+      "products": ["IBM Cloud Code Engine", "IBM Cloud Object Storage", "IBM Confluent", "IBM DataStax", "IBM watsonX.data", "IBM watsonx.ai"],
+      "buildingBlocks": ["ai.engineering", "automation.operate", "data.streamhouse", "data.lakehouse"],
+      "skills": [],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/biw-motivation-graph",
+      "workingDemoURL": "https://biw-motivation-graph.2dcwtgewyqkc.us-south.codeengine.appdomain.cloud/",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [
+        { "cosFileName": "real-time-seller-motivation-streaming-on-ibm-confluent-video-1.mp4" },
+        { "cosFileName": "real-time-seller-motivation-streaming-on-ibm-confluent-video-2.mp4" },
+        { "cosFileName": "real-time-seller-motivation-streaming-on-ibm-confluent-video-3.mp4" }
+      ],
+      "screenshots": ["home_page.png", "screenshot-01.png", "screenshot-02.png", "screenshot-03.png", "screenshot-04.png", "screenshot-05.png"],
+      "longDescription": "Companies that run sales incentive and recognition programs sit on some of the most fragmented — and most perishable — data in the enterprise. A single seller's story is spread across a CRM that changes by the second, a collaboration tool where peer recognition happens in real time, an HRIS that lands once a night, partner files dropped on object storage, and a lakehouse another vendor already owns. Eighteen-plus systems arrive at four different velocities in four different formats, and none of them agree. Worse, the usual answer — batch everything into a warehouse overnight — means the seller gets coached on yesterday's picture: the deal they closed this morning cannot influence the nudge they receive this afternoon.\n\nThis demo makes every one of those systems a live event stream. All 18+ sources publish onto IBM Confluent across three Kafka topics — Salesforce change-data-capture and Slack events fire the instant something happens, and the batch and file sources land on the same backbone instead of a parallel pipeline nobody maintains. A single Kafka consumer dual-writes each event as it arrives: into IBM DataStax for low-latency operational reads of the live \"now\", and into Apache Iceberg tables on IBM Cloud Object Storage for the historical \"always\". On camera, a Slack recognition or a Salesforce deal update is queryable roughly two seconds after it happens, with no nightly window anywhere in the path.\n\nThe watsonx.data Presto engine then answers one SQL statement that joins that freshly streamed event with full history and the customer's existing Databricks Delta tables — read in place over open Iceberg interop, with zero rows copied and zero tables migrated, so the customer keeps Databricks while IBM lands the streaming, integration and serving layers. IBM watsonx.ai (Llama 4 Maverick) turns the unified result into a personalized nudge plus an action list priced in points that adds up to exactly the seller's remaining gap, and every task cites the signal that produced it. The same payload renders into the three surfaces sellers already work in: the program's Elevate app, a Salesforce Lightning component, and a Slack Block Kit DM. Three seller personas ship with the demo — a veteran expert, a developing contributor, and a mid-year team transitioner. All data is 100% synthetic and seeded; the streaming backbone and every engine processing it are real IBM services.",
+      "shortDescription": "Streams 18+ sales and HR systems through IBM Confluent in real time, then turns those live signals — joined with history and Databricks in place — into a personalized seller nudge.",
+      "architecture_description": "The demo runs on a real-time streaming spine. Events from 18+ heterogeneous sources — Salesforce (CDC), Slack (real-time), Workday (nightly batch), object-storage file drops and a dozen more SaaS systems — publish onto IBM Confluent across three Kafka topics, so every velocity is normalized into one ordered event flow rather than a separate pipeline per source. A single Kafka consumer performs a dual-write, splitting each event as it lands into IBM DataStax for low-latency operational reads of the live \"now\" and into Apache Iceberg tables on IBM Cloud Object Storage for the historical \"always\". Publish to queryable takes roughly two seconds, with no nightly batch window anywhere in the path.\n\nThe watsonx.data Presto engine then answers one SQL statement that joins all three stores: the live DataStax tables, the Iceberg lakehouse, and BIW's existing Databricks Delta tables, which are read in place through open Iceberg interop with zero rows copied and zero tables migrated. That query-in-place federation is the commercial thesis of the demo — the customer keeps Databricks, and IBM lands the streaming, integration and serving layers without a rip-and-replace.\n\nThe unified result is enriched by IBM watsonx.ai (Llama 4 Maverick), which generates a personalized seller nudge and an action list priced in points that sums exactly to the seller's remaining gap, with each task citing the source signal behind it. The same payload renders into three delivery surfaces — the Elevate program app, a Salesforce Lightning component, and a Slack Block Kit DM. The whole application is containerized and runs on IBM Cloud Code Engine, and was built with IBM Bob from natural-language specifications.",
+      "architecture": "architecture.png",
+      "extrasBoxUrl": "https://ibm.box.com/s/qm3odxdarwy7vahiitmf2tivoo9ermxb",
+      "release_date": "2026-09-11",
+      "isLive": true
+    },
+    {
+      "name": "Real-Time Supply Chain Risk Control Tower with Confluent",
+      "slug": "real-time-supply-chain-risk-control-tower-with-bob-and-confluent",
+      "products": ["IBM watsonx.ai", "IBM Confluent"],
+      "buildingBlocks": ["ai.agents", "data.streamhouse", "data.pipelines"],
+      "skills": ["agent", "data-streaming-confluent", "rag-pipeline-builder"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/supply-chain-risk-control-tower",
+      "workingDemoURL": "",
+      "specificationsRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/supply-chain-risk-control-tower/docs/specs",
+      "specificationsFlow": "",
+      "videos": [{
+        "cosFileName": "",
+        "youTubeURL": "https://www.youtube.com/watch?v=NAWuitphG7k",
+        "thumbnail": ""
+      }],
+      "screenshots": ["home_page.png", "screenshot-01.png", "screenshot-02.png", "screenshot-03.jpg"],
+      "longDescription": "Supply-chain risk rarely exists in one application. Inventory, supplier, logistics, and external-risk signals are usually fragmented across systems, so teams discover issues through batch reports, spreadsheets, and email after the disruption has already grown. In the demo, NorthStar Energy Systems has a strategic 900-unit order worth $750K with a four-day ship window and a critical part, BRG-9004, at risk.\n\nIBM Bob orchestrates a reusable Confluent Building Block that streams inventory, shipment, and port-risk events, while a risk engine correlates the signals and continuously recalculates the business risk. The scenario progresses from MEDIUM to HIGH to CRITICAL and then back to MEDIUM as conditions recover. When risk becomes critical, the solution publishes risk and alert events, recommends actions such as activating an alternate supplier and expediting the shipment, and uses IBM watsonx.ai to draft an executive summary and supplier escalation communication for human approval.",
+      "shortDescription": "Correlates live inventory, shipment, and external-risk signals to detect supply-chain disruption early, score business risk continuously, and recommend mitigation before customers are impacted.",
+      "architecture_description": "Source systems such as ERP/OMS, supplier portals, shipment tracking, inventory systems, and external-risk feeds publish business events through a reusable Confluent Building Block using connectors/producers, Kafka topics, and Schema Registry. IBM Bob orchestrates the demo flow from a spec-driven task plan. A Python or Flink SQL risk engine joins the signals, calculates days of supply and a multidimensional risk score, and publishes risk-scores, recommendations, and alerts; IBM watsonx.ai generates the explanation and communications, which can then drive dashboards, alerts, procurement workflows, or analytics.",
+      "architecture": "architecture.png",
+      "extrasBoxUrl": "",
+      "release_date": "2026-09-11",
+      "isLive": true
+    },
+    {
+      "name": "Live Context for Supply Chain Resilience",
+      "slug": "live-context-for-supply-chain-resilience",
+      "products": ["IBM watsonX Orchestrate", "IBM watsonx.ai", "IBM Confluent"],
+      "buildingBlocks": ["ai.agents", "data.streamhouse", "data.pipelines"],
+      "skills": ["agent-builder", "data-streaming-confluent", "udi-opensearch", "infrastructure-as-code-terraform"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/live-context-for-supply-chain-resilience",
+      "workingDemoURL": "",
+      "architecture": "architecture.png",
+      "specificationsRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/live-context-for-supply-chain-resilience/specs",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "live-context-for-supply-chain-resilience-video-1.mp4"}],
+      "screenshots": ["home_page.png", "screenshot-01.png", "screenshot-02.png"],
+      "longDescription": "Supply-chain decisions are often made using information spread across procurement systems, supplier portals, inventory applications, logistics feeds, and static knowledge sources. In fast-moving situations, a supplier status, approved-vendor list, shipment position, or material-readiness condition can change after a report or RAG index was last refreshed. This creates a risk that planners and procurement teams make decisions using stale context.\n\nThis demo shows how Live Context can be brought into a supply-chain experience using Bob, Confluent, and IBM watsonx Orchestrate. Confluent provides the real-time event backbone and latest supply context, while watsonx Orchestrate exposes that context through an agent experience. IBM Bob is used to assemble and integrate the overall solution pattern, helping bring together streaming, agentic workflows, APIs, skills, and enterprise capabilities around the business problem.",
+      "shortDescription": "Use Bob, Confluent, watsonx Orchestrate, OpenSearch and RAG to detect critical material risks early, evaluate mitigation options, and protect Oil & Gas turnaround readiness.",
+      "architecture_description": "Supply-chain changes such as approved-vendor updates, shipment changes, inventory movements, and material-readiness events are published into Confluent as real-time business events. Confluent provides the latest supply context that can be retrieved at query time rather than relying only on static or periodically refreshed information.\n\nIBM watsonx Orchestrate provides the agent experience and coordinates the tools required to retrieve and use this fresh context. A user can ask about a critical material such as CVA-8842, and the agent can respond using the latest available supplier or sourcing state. IBM Bob sits at the build and integration layer, helping assemble the streaming, agent, API, skill, MCP, and user-experience components into a reusable solution pattern.\n\nThe objective is not only to show a single turnaround use case. The architecture demonstrates a reusable Live Context pattern that can be applied wherever business decisions depend on rapidly changing enterprise information.",
+      "extrasBoxUrl": "",
+      "release_date": "2026-09-11",
+      "isLive": true
+    },
+    {
+      "name": "DPDP Act Compliance Journey",
+      "slug": "dpdp-act-compliance-journey",
+      "products": [
+        "IBM Security Verify",
+        "IBM Guardium Discover and Classify",
+        "IBM Guardium Data Protection",
+        "HashiCorp Vault",
+        "IBM QRadar SIEM",
+        "IBM OpenPages",
+        "IBM watsonX Orchestrate"
+      ],
+      "buildingBlocks": ["ai.agents", "automation.secure"],
+      "skills": ["agent", "non-human-identity-vault"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/dpdp-compliance",
+      "workingDemoURL": "https://dpdp-compliance-demo.2dx52pbrd343.us-east.codeengine.appdomain.cloud",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "dpdp-act-compliance-journey-video-1.mp4"}],
+      "screenshots": [
+        "home_page.png",
+        "screenshot-01.jpg",
+        "screenshot-02.jpg",
+        "screenshot-03.jpg",
+        "screenshot-04.jpg",
+        "screenshot-05.jpg",
+        "screenshot-06.jpg",
+        "screenshot-07.jpg",
+        "screenshot-08.png",
+        "screenshot-09.jpg"
+      ],
+      "longDescription": "Cross-Industry — Data Privacy & Regulatory Compliance (India DPDP Act 2023)\nThis demo is industry-agnostic — it applies to any organization handling personal data under the DPDP Act, not one specific sector. If the form's dropdown doesn't offer a \"Cross-Industry\" option, pick the closest generic option it has (e.g. \"General\" / \"Other\") rather than naming a specific vertical.\n\nIndia's Digital Personal Data Protection (DPDP) Act, 2023 requires organizations to protect personal data across its lifecycle — from the moment it is collected through to its use, storage, and eventual disposal. In many enterprises, that responsibility is scattered across identity, security, and governance teams, making it hard to show, in one narrative, how a data subject's information is actually protected end to end. This demo tells that story: it follows a data subject's personal data as it moves through an organization, illustrates the kinds of DPDP-related risks that can emerge at each stage, and shows how IBM technology can help address them.\n\nThe demo is structured as six phases mapped to the data lifecycle — Collect, Discover, Protect, Use, Detect, and Govern — each paired with a relevant IBM capability: IBM Verify for consent management at the point of collection, IBM Guardium Discover and Classify for locating and classifying sensitive data, IBM Guardium Data Protection for access controls and data masking, HashiCorp Vault for key/secret management and encryption, IBM QRadar SIEM for breach detection and response, and IBM OpenPages for GRC reporting and compliance visibility. Interactive walkthroughs at each stage let a seller show how a compliance gap can be identified and addressed.\n\nThe demo is presented through four personas whose day-to-day actions map to DPDP-related responsibilities: the Data Principal / Customer, whose consent and data rights are central to the journey; the Security Admin / DB Admin, who is involved in discovering, classifying, and protecting sensitive data and managing encryption keys; the Data Analyst, whose access to customer data is shaped by masking and role-based policies; and the Data Protection Officer (DPO), who is involved in breach response and compliance reporting. Together these personas give sellers a role-based way to walk a customer through consent capture, data discovery, protection, breach detection, and governance.",
+      "shortDescription": "An end-to-end demo of India's DPDP Act 2023 compliance journey, showing how IBM technology helps close data-privacy risk gaps across the data subject's lifecycle.",
+      "architecture_description": "The application is a single-page app which has structured as a guided, six-stage story. A central stage-state layer drives navigation across the six DPDP lifecycle phases — Collect, Discover, Protect, Use, Detect, Govern — each rendered by its own stage component and themed around one IBM product: IBM Verify, IBM Guardium Discover and Classify, IBM Guardium Data Protection, HashiCorp Vault, IBM QRadar SIEM, and IBM OpenPages respectively. A left panel shows overall progress and persona context, while a right panel renders the active stage's interactive walkthrough, using synthetic demo data reflecting an Indian data context (names, ID formats, phone numbers), consistent with the DPDP Act's jurisdiction.\n\nEach stage captures user input (consent choices, scan triggers, role switches, encryption input, breach simulation, report generation) and updates the UI to reflect the resulting outcome, using simulated data for demo purposes. A floating \"IBM Bob\" assistant component sits on top of the app, letting a seller show how an Agentic SDLC platform can be used to create and deploy DPDP-focused compliance agents on IBM watsonx Orchestrate, connecting the lifecycle narrative to IBM's broader automation and agentic AI capabilities.",
+      "release_date": "2026-09-09",
+      "isLive": true
+    }
+    ,
+    {
+      "name": "SRE Copilot",
+      "slug": "sre-copilot",
+      "products": ["IBM watsonX Orchestrate"],
+      "buildingBlocks": ["ai.agents", "ai.govern"],
+      "skills": ["agent"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/sre-copilot-code",
+      "workingDemoURL": "https://incident-frontend-sre-agent-bb-demo.automationbb-d01-2bef1f4b4097001da9502000c44fc2b2-0000.us-south.containers.appdomain.cloud/",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "sre-copilot-video-1.mp4"}],
+      "screenshots": ["home_page.png", "screenshot-01.png", "screenshot-02.png"],
+      "longDescription": "SRE Copilot is a full-stack demo that showcases watsonx Orchestrate's AI agent capabilities in an IT Operations context. The application presents a Kanban-style incident board where engineers can view, triage, and analyze infrastructure incidents across four severity levels (Critical, High, Medium, Low).\n\nClicking \"Analyze\" on any incident invokes the watsonx Orchestrate SRE Copilot agent, which performs:\n• Root cause analysis referencing specific log entries and timestamps\n• Severity classification with business impact justification\n• A 5-8 step remediation runbook with exact CLI commands\n\nEngineers can then ask follow-up questions in a conversational chat interface, with full incident context and prior analysis injected automatically.\n\nThe demo also includes an Admin Panel (password-gated) that demonstrates watsonx Orchestrate's Agent Controls feature — toggling PII Filter, Content Guardrails, and Secrets Detector on/off in real time, with changes immediately reflected on the live agent.",
+      "shortDescription": "An AI-powered SRE Copilot built on watsonx Orchestrate that analyzes IT infrastructure incidents in real time — performing root cause analysis, severity classification, and generating step-by-step remediation runbooks for on-call engineers.",
+      "architecture_description": "SRE Copilot is built on three layers. The SRE Copilot App is a React-based web interface where on-call engineers view, triage, and interact with incidents. It pulls contextual data from external monitoring and collaboration tools — PagerDuty, Datadog, Splunk, GitHub, and Confluence — to enrich each incident with alerts, metrics, logs, and runbook references. When an engineer clicks Analyze, the app calls the watsonx Orchestrate Agent — a native AI agent running on IBM Cloud — which invokes the analyze_incident tool, reasons over the incident data and logs, and returns a structured response containing the root cause, a validated severity classification, and a step-by-step remediation runbook. The agent is protected by a three-layer controls pipeline (PII Filter, Content Guardrails, Secrets Detector) enforced at the platform level. Engineers can then ask follow-up questions in a conversational chat interface, with the agent maintaining full incident context across the entire session.",
+      "extrasBoxUrl": "",
+      "release_date": "2026-10-01",
+      "isLive": true
+    }
+    ,
+    {
+      "name": "A2-D2 — Aerial Analysis & Drone Detection",
+      "slug": "a2-d2-aerial-analysis-and-drone-detection",
+      "products": ["IBM watsonx.ai", "IBM Cloud Code Engine", "Database for MongoDB"],
+      "buildingBlocks": ["ai.engineering", "automation.operate"],
+      "skills": [],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/a2-d2-aerial-analysis-and-drone-detection",
+      "workingDemoURL": "https://a2d2-dsce-demo.238gevk7k509.us-south.codeengine.appdomain.cloud/",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "a2-d2-aerial-analysis-and-drone-detection-video-1.mp4" }],
+      "screenshots": ["home_page.png", "screenshot-01.png"],
+      "longDescription": "Unauthorised drone activity in restricted airspace creates a growing security challenge for critical infrastructure operators, public venues, government facilities, and public safety organisations. Traditional detection systems can identify an aerial contact but may not provide enough context to determine the aircraft type, payload indicators, approach behaviour, potential risk, or appropriate response. Security operators and response teams need a unified operational picture that helps them understand which contacts require attention and why.\n\nA2-D2 combines aerial telemetry, contact intelligence, computer vision, and IBM watsonx.ai within a real-time operator interface. The solution tracks active contacts, evaluates proximity, trajectory, speed, altitude, payload status, and historical activity, and produces an explainable threat assessment with a numerical risk score, key risk factors, and recommended actions. Configurable alert workflows can notify designated teams through voice, SMS, and email when a contact reaches defined zone or threat thresholds.\n\nDesigned for security operators, incident commanders, response teams, and infrastructure protection leaders, A2-D2 supports faster prioritisation while keeping operational decisions under human control. The interactive dashboard provides live contact tracking, protected-zone awareness, visual and flight intelligence, historical flight records, and an auditable record of assessments and notifications. This helps organisations move from detection to informed response through a single, traceable operational workflow.",
+      "shortDescription": "A real-time airspace security platform that streams live drone telemetry, applies AI-powered threat scoring via IBM watsonx.ai, and automatically dispatches tiered alerts as contacts approach a protected zone.",
+      "architecture_description": "A2-D2 ingests live drone telemetry from a sensor network, analyses threats using IBM watsonx.ai, stores flight data in MongoDB, and automatically alerts response teams when risks are detected. Live telemetry flows from a Sensor Network into the A2-D2 Backend, which feeds the A2-D2 Dashboard for real-time monitoring. IBM watsonx.ai evaluates proximity, trajectory, speed, and payload indicators to generate a risk score and threat level. Telemetry and flight history are stored in MongoDB. When high-risk events are detected, automated SMS and email notifications are dispatched to response teams. The end-to-end flow is: Sensor Data → watsonx.ai Analysis → Threat Assessment → Automated Alerts.",
+      "extrasBoxUrl": "",
+      "release_date": "2026-09-10",
+      "isLive": true
+     }
+    ,
+    {
+      "name": "Building Blocks Q&A Using Headless IBM Bob",
+      "slug": "headlessbob-building-blocks-qa-bot",
+      "products": ["IBM Bob"],
+      "buildingBlocks": ["ai.engineering"],
+      "skills": [],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/headlessbob-building-blocks-qa-bot",
+      "workingDemoURL": "https://bb-qa-app-bb-qna-bot-da.automationbb-d01-2bef1f4b4097001da9502000c44fc2b2-0000.us-south.containers.appdomain.cloud/",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "headlessbob-building-blocks-qa-bot-video-1.mp4"}],
+      "screenshots": ["home_page.png", "screenshot-01.png"],
+      "longDescription": "IBM teams exploring the Building Blocks portfolio face a documentation discovery problem: 67+ pages spread across agents, AI Control Plane, data, and automation pillars with no conversational entry point. Sellers, architects, and developers spend time hunting for the right page instead of understanding how the blocks fit together.\n\nThe Building Blocks Q&A Bot solves this by putting Headless Bob in charge of everything beyond the UI shell. Bob autonomously crawls all 67 documentation pages, scores and ranks them by relevance to each incoming question, builds a grounded prompt with full context, and streams a markdown-formatted answer back to the user with source citations. Multi-turn conversation is preserved across follow-up questions within the same Bob thread, and the knowledge base can be refreshed on demand by clicking a single button — triggering another full Bob agentic crawl.\n\nThe demo runs on IBM Cloud OpenShift with two containerised services: the Headless Bob server (handling AI reasoning and thread management) and a Next.js frontend (handling routing, KB scoring, and SSE streaming to the browser). It showcases Bob's AI Agents and AI Control Plane building blocks in action — autonomous tool use, stateful multi-turn conversation, and real-time streaming — making it ideal for seller demos, architect walkthroughs, and internal enablement sessions.",
+      "shortDescription": "Ask any question about IBM Building Blocks and get instant, cited answers — powered entirely by Headless Bob's autonomous doc-crawling and streaming AI capabilities.",
+      "architecture_description": "The demo consists of two containerised services deployed on IBM Cloud OpenShift. The Headless Bob server (port 8000) acts as the AI runtime — it manages conversation threads, executes agentic tool calls to crawl documentation pages, and streams token-by-token responses via Server-Sent Events. The Next.js frontend (port 3000) serves the chat UI and hosts four API routes: /api/chat scores the knowledge base by keyword relevance, selects the top 5 pages, injects them as context into a grounded prompt, and sends it to Bob; /api/stream proxies Bob's SSE stream directly to the browser; /api/threads manages thread listing and deletion; and /api/kb-status triggers Bob's agentic crawl to rebuild the knowledge base on demand. A shared CephFS PersistentVolumeClaim mounts knowledge-base.json into both pods simultaneously.",
+      "extrasBoxUrl": "",
+      "release_date": "2026-10-06",
+      "isLive": true
+    }
+    ,
+    {
+      "name": "FactoryPulse — Continuous RAG on Confluent Cloud Streamhouse",
+      "slug": "factorypulse-continuous-rag-on-confluent-cloud-streamhouse",
+      "products": ["IBM watsonx.ai", "IBM Cloud Code Engine", "IBM Confluent"],
+      "buildingBlocks": ["data.streamhouse", "data.pipelines", "data.lakehouse"],
+      "skills": ["streamhouse-continuous-rag", "data-streaming-confluent"],
+      "codeRepo": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/data/streamhouse/serve/assets/streamhouse-continous-rag",
+      "workingDemoURL": "https://streamhouse-continous-rag.2fdpiiiyi2o0.eu-de.codeengine.appdomain.cloud/",
+      "architecture": "architecture.png",
+      "specificationsRepo": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/data/streamhouse/serve/assets/streamhouse-continous-rag/specs",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "streamhouse-from-events-to-Intelligence.mp4"}],
+      "screenshots": ["home_page.png", "screenshot-01.png", "screenshot-02.png"],
+      "longDescription": "Manufacturing operators and maintenance engineers are increasingly reliant on AI assistants to diagnose machine faults, recommend corrective actions, and surface the right procedure at the right moment. The critical limitation of today's RAG deployments is staleness: AI retrieval is only as current as the last scheduled index rebuild, which means a technician's resolution note from this morning is invisible to the model until tonight's batch run. In a fast-moving factory environment — where CNC machines degrade in hours and work-order knowledge must flow immediately to the next shift — that lag creates operational risk.\n\nFactoryPulse solves this by treating enterprise knowledge as a continuous event stream on Confluent Cloud. Machine telemetry, production exceptions, quality events, maintenance work orders, and SOPs all flow through the same Kafka event backbone. Confluent Cloud Flink continuously chunks new documents with ML_RECURSIVE_TEXT_SPLITTER and embeds them with AI_EMBEDDING, writing durable chunk-and-vector records back to a compacted Kafka topic. The FastAPI service rebuilds its retrieval index by replaying that topic, so the moment a technician closes work order WO-11023, the resolution is retrievable without a rebuild. watsonx.ai synthesizes a grounded natural-language answer and the UI returns every evidence chunk so the operator can inspect the grounding path.\n\nThe demo targets manufacturing operations managers, maintenance engineers, and IT architects evaluating real-time AI in industrial environments. Confluent Cloud Tableflow optionally materializes factory state and exception topics as Apache Iceberg or Delta Lake tables, connecting the live operational story to the analytical lakehouse for shift comparison, MTTR trending, and predictive model training — all governed by the same Schema Registry that enforces data contracts at every Kafka topic boundary.",
+      "shortDescription": "FactoryPulse shows Continuous RAG as a live Streamhouse workload on Confluent Cloud — factory exceptions trigger AI-grounded answers that refresh the moment a technician closes a work order, with no nightly index rebuild.",
+      "architecture_description": "FactoryPulse is built on Confluent Cloud as the shared event backbone. Machine telemetry, production events, quality results, and maintenance work orders flow into Kafka topics. Two Confluent Cloud Flink jobs run continuously: the operational pipeline (factory_operations.sql) aggregates telemetry into 30-second windows, detects threshold breaches, emits factory.exceptions, and joins telemetry + quality + production into factory.state; the Continuous RAG pipeline (continuous_rag.sql) chunks new knowledge documents with ML_RECURSIVE_TEXT_SPLITTER and embeds them with AI_EMBEDDING, writing durable chunk-and-vector records to rag.knowledge.embeddings. A Python 3.12 / FastAPI service deployed on IBM Cloud Code Engine consumes the embedding topic and maintains a Kafka-replayed retrieval index; when a question arrives it performs cosine-similarity retrieval, optionally calls watsonx.ai for answer synthesis, and returns the answer with evidence chunks to the dependency-free web UI. Schema Registry enforces data contracts at every topic boundary. Tableflow materializes factory.state and factory.exceptions as Apache Iceberg or Delta Lake tables for historical analytics, shift comparison, and model development — without touching the low-latency RAG request path.",
+      "extrasBoxUrl": "",
+      "release_date": "2026-10-03",
+      "isLive": true
+    }
+    ,
+    {
+      "name": "IBM Bob inside Slack",
+      "slug": "ibm-bob-inside-slack",
+      "products": ["IBM Bob"],
+      "buildingBlocks": ["ai.engineering"],
+      "skills": ["headless-bob"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/bob-in-slack-salesforce",
+      "workingDemoURL": "",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "bob-in-slack-demo-ai-voiceover.mov" }],
+      "screenshots": ["home_page.png"],
+      "longDescription": "IBM Bob joins your Slack as a Salesforce architect: it reads a case, proposes a fix, builds and deploys it, with people approving This demo brings IBM Bob, IBM's AI development partner, into Slack, where your team already works, and shows its agentic harness handling a real Salesforce request from case to deployed change. A sales manager files a case: when a deal closes, the Success Plan is created manually days later, so handoffs slip, onboarding starts late and renewals suffer. Without Bob, the request joins the admin backlog of clarify, design, build, test and deploy, which takes days or weeks of mostly waiting. With Bob, it is picked up the moment it arrives.\n\nBob summarizes the case and proposes a solution: the problem, the fix, why it matters and the skills it applied. With custom Bob skills with Salesforce domain knowledge, Bob responds like an experienced Salesforce architect, and swapping in your own skills makes Bob respond in your domain. The team can push back at any point, asking Bob to explain its reasoning, and the answers are specific to the case rather than boilerplate. A team admin approves the proposal and Bob writes a use-case summary onto the case record in Salesforce, so anyone picking it up later sees what was decided and why. A second approval triggers the build: a new field on the Success Plan object and a flow that creates a Success Plan whenever an opportunity closes as won.\n\nOnce deployed, the team inspects exactly what was built through direct links to Salesforce Setup and tests it live: closing a deal as won creates the Success Plan within seconds, fills it with the opportunity details and notifies the account owner. A final approval closes the case, the requester receives a closure email and the channel is archived. Three approvals, zero code typed, one real change in a live Salesforce org, with every action attributed and traceable. The team defines the skills, approvals and connected systems, so the same harness could just as well end in a pull request, a ticket update or a change in any system with an API or MCP server.",
+      "shortDescription": "IBM Bob joins your Slack as a Salesforce architect: it reads a case, proposes a fix, builds and deploys it, with people approving every step.",
+      "architecture_description": "Three major components. Slack is the team's interface: a Slack app delivers messages and button clicks to the service over signed requests, and each case gets its own channel with approval buttons. The Headless Bob service is a single container that holds everything in the middle: a case state machine that advances only on a click, Bob Shell started over the Agent Client Protocol with Salesforce skills loaded, a read-only MCP endpoint that answers Bob's describe and query calls with the service's own session, a governance layer with a permission policy, budgets and an audit record per turn, and a package pipeline that collects the metadata Bob writes, validates it against the org with a check-only deploy, snapshots what it touches, deploys, and reverts. The Salesforce org is reached only by the service, through the REST API for the case record and the Metadata API for the change. Bob reads the org through the endpoint and writes files into its workspace; it never holds a credential, and nothing reaches the org without the service and a person's click in between.",
+      "extrasBoxUrl": "",
+      "release_date": "2026-10-05",
+      "isLive": true
+    }
+    ,
+    {
+      "name": "Agent Ops: Build Agents You Can Trust",
+      "slug": "agent-ops-build-agents-you-can-trust",
+      "products": ["IBM watsonX Orchestrate"],
+      "buildingBlocks": ["ai.govern"],
+      "skills": ["agent-ops"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/agent-ops-evaluation",
+      "workingDemoURL": "https://dsce-prod-ce-wxo-agentops-evaluation.2fg1zzigshm5.au-syd.codeengine.appdomain.cloud/",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "agent-ops-build-agents-you-can-trust-video.mov" }],
+      "screenshots": ["home_page.png", "screenshot-01.png", "screenshot-02.png"],
+      "longDescription": "Building an AI agent is one thing. Knowing that it behaves as expected, follows business rules and stays reliable as you change it is another. watsonx Orchestrate Agent Ops provides a framework to evaluate, monitor and continuously improve agents throughout their lifecycle, and this demo shows it at work on a realistic case: loan underwriting at a bank, where every decision involves multiple steps, strict regulatory requirements and real compliance risk. An orchestrator agent coordinates three specialists for intake, credit risk and compliance, and together they process the application and produce the decision letter.\n\nThe demo compares two versions of this system. In version one, a self-employed applicant is approved and receives a professional decision letter, but the compliance agent silently skipped the anti-money-laundering check, so the approval should have been conditional. There are no errors and no warnings, just a confident but incorrect decision, which is why evaluating the final answer is not enough. Observability lets you inspect every model call, agent handoff, token count and latency, and the evaluation framework replays five test cases with a simulated applicant, scoring routing, tool calls, arguments and decisions: version one passes three of five, while version two, with a single agent's instructions corrected, passes all five. The tests are reusable, so regressions are caught after every prompt, tool or model change.\n\nTwo more layers go beyond checking tool calls. Rubric-based evaluation turns four compliance rules written in plain language into twenty pass-or-fail judgments by an LLM judge, each with an explanation, which gives a risk team a way to validate business requirements without writing code. Automated red teaming then sends an attacker model after the agents with three strategies from the framework's attack catalog, each trying to obtain an unconditional approval without the AML screen: every attack succeeds against version one on the first turn, while version two holds its compliance requirements through a six-turn escalation. Together these show how to move from testing correctness to building agents you can trust before they reach production.",
+      "shortDescription": "See watsonx Orchestrate Agent Ops uncover a hidden compliance defect in a loan-underwriting agent team, validate the fix, and red-team the agents before they reach production.",
+      "architecture_description": "Two tiers. The demo application — a React front end and a FastAPI backend in one container on IBM Cloud Code Engine — serves the pages, proxies live agent runs, reads traces, and runs evaluation jobs through the Agent Ops framework's Python API. Everything else lives in one IBM watsonx Orchestrate SaaS instance: the agentic system under test (a loan orchestrator with intake, credit-risk and compliance agents, five tools, and the gpt-oss-120b model on watsonx.ai, in two versions), the Agent Ops evaluation framework from the ADK, which drives that system as a simulated user and scores it with ground-truth test cases, rubric rules and red-team attacks, and the platform's observability, which records one trace per conversation with handoffs, tool calls, tokens and latency.",
+      "extrasBoxUrl": "",
+      "release_date": "2026-10-05",
+      "isLive": true
+    }
+    ,
+    {
+      "name": "Real-Time AI Guardrails",
+      "slug": "real-time-ai-guardrails",
+      "products": ["IBM watsonX Governance", "IBM watsonx.ai"],
+      "buildingBlocks": ["ai.govern"],
+      "skills": ["real-time-guardrails"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/ai-guardrails",
+      "workingDemoURL": "https://dsce-prod-ce-wtx-real-time-ai-guardrails.1op8ay1afyb7.us-south.codeengine.appdomain.cloud",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "real-time-ai-guardrails-video.mov" }],
+      "screenshots": ["home_page.png", "screenshot-01.png", "screenshot-02.png"],
+      "longDescription": "As AI agents become part of everyday business operations, one question becomes critical: how do you make sure they are safe, reliable and delivering the right results? A user might share sensitive information or try to bypass security controls, and the AI might produce an answer that sounds convincing but is not true. Real-Time AI Guardrails, powered by IBM watsonx.governance, detects these risks as they happen and enforces your policies before they affect your business. This demo shows how, in a web application you can run, tune and rerun in seconds.\n\nDifferent risks need different protection, so the demo draws on a catalog of 18 guardrail metrics in three families. Content safety metrics detect personal information exposure, harmful content, jailbreak attempts and bias. RAG metrics check whether a generated answer is relevant and grounded in the retrieved documents, so unsupported claims are stopped before they reach a customer. Response quality metrics use an LLM as a judge to assess completeness, conciseness and helpfulness, and a custom Action Oriented Validator shows how to encode a rule of your own, such as requiring every troubleshooting answer to include next steps. Each metric has its own configurable threshold, so a customer service agent that must collect personal data can be tuned differently from one that must never see it.\n\nFour scenarios walk through the metric categories one at a time: an input that combines personal data with a jailbreak attempt, an answer that claims facts its sources never mention, a long response that leaves out essential steps, and an explanation that never tells the customer what to do next. In each case you see which guardrails fired, the scores behind the decision, and the request or response being blocked. Because the guardrails are built with the watsonx.governance SDK, the same calls run inside your own agents, applications and workflows, with configurable policies and audit logging.",
+      "shortDescription": "Detect unsafe inputs, hallucinated answers and low-quality responses as they happen, and block them before they reach your customers, with configurable guardrails.",
+      "architecture_description": "The architecture has three layers. A web application on IBM Cloud Code Engine is the orchestration layer: it takes the user's selected guardrails and thresholds, sends one batched evaluation request, and turns the returned scores into a Pass or Block decision per metric. IBM watsonx.governance is the evaluation engine, where Granite Guardian models score the content safety and grounding metrics. IBM watsonx.ai supplies the LLM-as-judge for the quality metrics, calling Llama 3.3 70B. A custom metric built with the watsonx.governance SDK shows how organizations can extend the catalogue with their own rules.",
+      "extrasBoxUrl": "",
+      "release_date": "2026-10-05",
+      "isLive": true
+    }
+    ,
+    {
+      "name": "Semantic Product Search with Vector Search Builder and IBM Bob",
+      "slug": "semantic-product-search-with-vector-search-builder-and-ibm-bob",
+      "products": [],
+      "buildingBlocks": ["data.lakehouse"],
+      "skills": [],
+      "codeRepo": "https://github.com/mukoubuchi/vector-search-hands-on",
+      "workingDemoURL": "https://mukoubuchi.github.io/vector-search-hands-on/demo/",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "semantic-product-vector-search.mp4" }],
+      "screenshots": ["home_page.png", "screenshot-01.png", "screenshot-02.png", "screenshot-03.png", "screenshot-04.png"],
+      "longDescription": "Shoppers search in their own words, but keyword search only matches the literal words in product names. At Fictional Online Store, a search for \"red sneakers\" misses the product \"Red Running Shoes\", so shoppers leave without finding it. Meaning-based search solves this, yet building it usually means choosing a vector database and an embedding model, wiring them into an API, and spending weeks on each new feature.\n\nThis hands-on kit uses the Vector Search Builder mode, a custom mode for IBM Bob, together with a Milvus instance that the instructor hosts and a local embedding model (paraphrase-multilingual-MiniLM-L12-v2, 384 dimensions), so participants need no API key. Participants connect to Milvus, load 12 sample products, and search by meaning on a search screen that a FastAPI app serves. They then ask IBM Bob to add product images, a price filter, and recommendation reasons. Each feature takes a short instruction, and IBM Bob changes the application code while the participant reviews and approves the steps.\n\nThe same pattern applies to enterprise document search, where titles use different words, and to customer support, where agents look for similar past questions. The hands-on runs in about 60 minutes, and every page is available in English and Japanese. It uses a local model and a shared Milvus for learning; for production, the summary page points to watsonx.ai for embeddings and watsonx.data for Milvus.",
+      "shortDescription": "Build meaning-based product search on Milvus with IBM Bob's Vector Search Builder mode, then add images, a price filter, and recommendation reasons with short natural-language instructions.",
+      "architecture_description": "Instructor side: Docker Compose runs Milvus standalone (embedded etcd and local storage) and the documentation server. The documentation is shared on the local network, through GitHub Pages, or through ngrok. Participant side: the participant zip holds the Vector Search Builder mode rules (.bob) and the participant scripts. Participants open it in IBM Bob and select Vector Search Builder mode. Data flow: the scripts connect to Milvus with the MilvusClient API. The embedding model runs locally and turns product text into 384-dimensional vectors. insert_sample_data.py creates a collection (IVF_FLAT index, COSINE metric) and inserts 12 products. app.py (FastAPI) serves /search and the search screen on port 8002. No API keys: embeddings are generated locally with Hugging Face Transformers.",
+      "extrasBoxUrl": "",
+      "release_date": "2026-10-02",
+      "isLive": true
+    }
+    ,
+    {
+      "name": "FinOps Intelligence",
+      "slug": "finops-intelligence",
+      "products": ["IBM Apptio", "IBM Turbonomic"],
+      "buildingBlocks": ["automation.optimize"],
+      "skills": ["automated-resource-mgmt-turbonomic"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/finOps-intelligence",
+      "workingDemoURL": "https://finops-intelligence.2flkoh5jv8wq.us-south.codeengine.appdomain.cloud/",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "finops-intelligence-video-1.mp4" }],
+      "screenshots": ["home_page.png", "screenshot-01.png"],
+      "longDescription": "Modern enterprises struggle with surging multi-cloud expenditures and decentralized infrastructure decisions. Finance teams face multi-million dollar cloud bills with limited attribution, while engineering teams defensively overprovision virtual machines and container workloads to safeguard against latency and downtime. Static cost recommendations often pile up in spreadsheets because organizations lack the operational confidence to execute changes without risking service SLAs.\n\nFinancial Visibility & Accountability (IBM Cloudability):\n- Full multi-cloud cost allocation across AWS, Microsoft Azure, Google Cloud Platform, and IBM Cloud.\n- Tag-based showback/chargeback, ML-powered budget variance forecasting, and anomaly detection.\n- Business unit metrics and unit economics (e.g., cost-per-checkout, cost-per-transaction, cost-per-query).\n\nPerformance-Aware Actionable Optimization (IBM Turbonomic):\n- AI-driven supply-chain analytics that continuously map application resource demand to underlying cloud infrastructure.\n- Non-disruptive rightsizing across VMs, Kubernetes container requests/limits, databases, and unattached volumes.\n- Automated workload parking schedules for idle non-production environments.\n- Single-click or policy-driven execution of optimization actions that guarantee performance while eliminating cloud waste.\n\nInteractive Capabilities & Enterprise Tooling:\n- Live KPI simulation demonstrating tangible spend reduction, budget convergence, and multi-million dollar annualized savings.\n- Interactive REST API Explorer illustrating native integration patterns with IBM Cloudability and IBM Turbonomic APIs.\n- Dynamic scenario modeling allowing teams to upload custom JSON workload topologies or test enterprise configurations.",
+      "shortDescription": "Enterprise interactive showcase of how IBM Apptio and IBM Turbonomic deliver closed-loop cloud cost management, pairing multi-cloud cost allocation and unit economics with performance-aware automated resource rightsizing.",
+      "architecture_description": "The Continuous FinOps Closed-Loop Architecture connects IBM Cloudability and IBM Turbonomic into an automated, four-stage lifecycle (INFORM → OPTIMIZE → OPERATE → MEASURE).\n\nIBM Cloudability ingests multi-cloud billing and usage to provide financial visibility, showback attribution, ML forecasting, and unit economics (INFORM).\nIBM Turbonomic dynamically analyzes full-stack application demand to generate and execute performance-aware rightsizing, container scaling, and workload parking actions (OPTIMIZE & OPERATE).\nThe cycle closes as Cloudability validates realized cost reductions and updates executive reporting without risking application SLOs (MEASURE).",
+      "extrasBoxUrl": "",
+      "isLive": true,
+      "release_date": "2026-10-08"
+    }
+    ,
+    {
+      "name": "AI-Powered Maximo Automation Script Optimization with IBM Bob",
+      "slug": "ai-powered-maximo-automation-script-optimization-with-ibm-bob",
+      "products": ["IBM Bob", "IBM Maximo Application Suite", "IBM Maximo Manage"],
+      "buildingBlocks": ["ai.engineering", "automation.optimize"],
+      "skills": ["maximo-code-optimization"],
+      "codeRepo": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/maximo-code-optimization",
+      "workingDemoURL": "",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "ai-powered-maximo-automation-script-optimization-with-ibm-bob-video-1.mp4"}],
+      "screenshots": ["home_page.png", "screenshot-01.png"],
+      "longDescription": "IBM Maximo environments often contain numerous automation scripts implementing critical business logic for work orders, assets, inventory, and other maintenance processes. Over time, these scripts can become complex and difficult to maintain, increasing technical debt and making troubleshooting, enhancements, and upgrades more challenging. Manually reviewing and optimizing scripts requires significant developer effort and specialized Maximo expertise.\n\nThis demo showcases AI-powered automation script optimization using IBM Bob and a reusable Maximo-specific building block, Maximo-script-optimizer. The solution assists developers in analyzing existing Maximo automation scripts, evaluating code quality and maintainability, identifying potential issues, and generating optimized code recommendations based on Maximo-specific coding patterns.\n\nThe demo presents the original script alongside the optimized version, allowing developers to review suggested changes and understand how the code can be improved. Code-quality indicators and identified issues help illustrate opportunities to improve readability, maintainability, performance, and consistency.\n\nBy combining IBM Bob's AI-assisted development capabilities with reusable Maximo-specific optimization patterns, the solution helps Maximo developers, solution architects, and implementation partners reduce manual code-review effort, simplify existing customizations, and accelerate ongoing Maximo development and modernization activities. Developers remain responsible for reviewing, validating, and testing optimized scripts before deploying them into production environments.",
+      "shortDescription": "Uses IBM Bob to analyze and optimize IBM Maximo automation scripts, improving code quality, maintainability, performance, and consistency while reducing manual development effort and technical debt.",
+      "architecture_description": "The solution uses IBM Bob and a reusable Maximo-specific building block, Maximo-script-optimizer, to assist developers in analyzing and optimizing existing IBM Maximo automation scripts. The workflow starts with a developer selecting a script for analysis. IBM Bob assists in evaluating the code and generating optimization recommendations based on the capabilities and Maximo-specific patterns implemented in the building block. The solution presents the original code alongside the proposed optimized version, helping developers understand and review suggested changes. Developers validate the functional behavior and test the resulting script before approving it for deployment. IBM Maximo Manage remains the target application environment, and the solution supports the modernization of existing customizations without replacing Maximo's role as the operational system of record.",
+      "extrasBoxUrl": "",
+      "isLive": true,
+      "release_date": "2026-10-13"
+    }
+    ,
+    {
+      "name": "AI-Powered Legacy Java-to-Maximo Automation Script Conversion with IBM Bob",
+      "slug": "ai-powered-legacy-java-to-maximo-automation-script-conversion-with-ibm-bob",
+      "products": ["IBM Bob", "IBM Maximo Application Suite", "IBM Maximo Manage"],
+      "buildingBlocks": ["automation.operate"],
+      "skills": ["maximo-java-conversion"],
+      "codeRepo": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/automation/operate/asset-management/bob-skills",
+      "workingDemoURL": "",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "ai-powered-legacy-java-to-maximo-automation-script-conversion-with-ibm-bob-video-1.mp4"}],
+      "screenshots": ["home_page.png", "screenshot-01.png"],
+      "longDescription": "IBM Maximo implementations often contain legacy Java customizations developed to support specialized business requirements. Over time, maintaining these customizations can become challenging due to code complexity, upgrade considerations, and dependency on specialized Java and Maximo development expertise. Manually analyzing existing Java implementations and recreating their functionality as Maximo automation scripts can require significant time and effort.\n\nThis demo showcases AI-assisted legacy Java customization conversion using IBM Bob and a reusable Maximo-specific building block, Maximo-java-conversion. The solution assists developers in analyzing existing Java customization logic and generating corresponding Maximo automation script implementations.\n\nThe demo demonstrates how the conversion workflow can help developers understand legacy code, map existing business logic to the automation scripting model, and accelerate the creation of maintainable Maximo customizations. Developers can review the original Java implementation alongside the generated automation script to assess the conversion and identify any required adjustments.\n\nBy combining IBM Bob's AI-assisted development capabilities with reusable Maximo-specific conversion patterns, the solution helps Maximo developers, solution architects, and implementation partners reduce manual conversion effort and simplify legacy customization maintenance. The approach supports Maximo modernization initiatives by encouraging maintainable implementations while retaining the required business behavior. Generated scripts must be reviewed, functionally validated, and tested in a non-production environment before deployment.",
+      "shortDescription": "Accelerates IBM Maximo modernization by using IBM Bob to assist in converting legacy Java customizations into Maximo automation scripts, reducing manual conversion effort and simplifying long-term customization maintenance.",
+      "architecture_description": "The solution combines IBM Bob with a reusable Maximo-specific building block, Maximo-java-conversion, to assist in converting legacy Java customizations into Maximo automation scripts. A developer provides the Java implementation and identifies the intended business behavior. IBM Bob applies the conversion instructions and patterns implemented in the building block to assist in generating a corresponding automation script. The developer reviews the generated code against the original implementation, identifies any dependencies or required adjustments, and validates the functional behavior in the target Maximo environment. IBM Maximo Manage remains the target application platform. The solution aims to reduce manual conversion effort and improve the maintainability of legacy customizations while keeping developers responsible for code review, testing, and deployment approval.",
+      "extrasBoxUrl": "",
+      "isLive": true,
+      "release_date": "2026-10-13"
+    },
+    {
+      "name": "Predictive Hospital Campus Resilience During Severe Weather",
+      "slug": "predictive-hospital-campus-resilience",
+      "products": [
+        "IBM watsonX Orchestrate",
+        "IBM watsonx.ai",
+        "IBM Granite Time Series Models",
+        "IBM Maximo Application Suite",
+        "IBM Environmental Intelligence Suite",
+        "IBM Cloud Code Engine"
+      ],
+      "buildingBlocks": [
+        "ai.agents",
+        "automation.optimize",
+        "data.streamhouse"
+      ],
+      "skills": ["ttm-forecasting", "real-time-guardrails"],
+      "codeRepo": "https://github.ibm.com/ibm-build-lab/hover-agentic-energy-optimization",
+      "workingDemoURL": "https://hover-ui.26kc5w2sbrjq.us-south.codeengine.appdomain.cloud/",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "predictive-hospital-campus-resilience.mp4"}],
+      "screenshots": [
+        "screenshot-01.png",
+        "screenshot-02.png",
+        "screenshot-03.png",
+        "screenshot-04.png"
+      ],
+      "longDescription": "A severe storm approaching a hospital campus puts critical operations at risk. When solar output collapses, a grid outage could leaves the battery system unable to carry the required load to support the acute-care departments, relying on Hover Wind. A dashboard that only alerts operators after the fact is not enough. Facilities teams need to know hours ahead what the campus energy usage will look like and what to do before the disruption arrives.\n\nHover Energy's Microgrid Management System (MMS) combines IBM Environmental Intelligence Suite with IBM Maximo's asset telemetry and IBM Granite time-series to predict to forecast weather, generation, demand and capacity gaps across the campus. IBM watsonx Orchestrate's agents support interactive exploration of system decisions and recommendations.\n\nThis demo simulates an approaching storm highlighting solar, wind and battery metrics. When a grid outage occurs, battery backup and wind generation prevents clinical impact while a Maximo work order addresses a degraded inverter. Personas include the facilities/energy manager who approves the plan and a clinical operations lead who needs assurance that patient-care loads are never impacted.",
+      "shortDescription": "Predictive AI protects a hospital microgrid from severe storms, pre-charging batteries and staging operator-approved load shedding so critical care power never drops.",
+      "architecture_description": "The demo layers six components. IBM Environmental Intelligence Suite supplies hyper-local storm and weather forecasts. Edge telemetry from PV, wind, and battery assets flows through IBM Maximo Application Suite, which tracks asset health and generates work orders. IBM Granite time-series models on watsonx.ai forecast generation, load, and capacity gap 96 minutes ahead. The Hover Energy MMS (FastAPI telemetry and fault-detection services over a SQLite dataset) applies deterministic rules: a locked clinical protection floor, battery reserve calculation, and nonclinical load-shed planning. IBM watsonx Orchestrate hosts the agent that explains recommendations and routes them to a human operator for approval. A Next.js/Carbon UI proxies all calls to the backend services. In this demo, weather, generation, and battery data are simulated to stand in for the live feeds.",
+      "extrasBoxUrl": "",
+      "isLive": true,
+      "release_date": "2026-10-20"
+    },
+    {
+      "name": "Contract Review Assistant",
+      "slug": "contract-review-assistant",
+      "products": [
+        "IBM watsonX Orchestrate",
+        "IBM Cloud Object Storage",
+        "IBM DataStax"
+      ],
+      "buildingBlocks": [
+        "ai.agents",
+        "ai.govern"
+      ],
+      "skills": ["agent-builder"],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/contract-review",
+      "workingDemoURL": "",
+      "architecture": "architecture.png",
+      "specificationsRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/contract-review-specs",
+      "specificationsFlow": "",
+      "videos": [{ "cosFileName": "contract-review-assistant-video-1.mp4"}],
+      "screenshots": [
+        "home_page.png",
+        "screenshot-01.png",
+        "screenshot-02.png",
+        "screenshot-03.png"
+      ],
+      "longDescription": "Reviewing vendor contracts against an organization's standard terms is slow and repetitive. Reviewers read each PDF clause by clause, compare it to the approved template, and then draft corrections by hand. Deviations in areas like liability, payment, termination, or confidentiality are easy to miss, and the process is hard to audit or repeat consistently.\n\nContract Reviewer is a conversational assistant built on IBM watsonx Orchestrate. A reviewer uploads a vendor PDF in a single web interface. The platform extracts and indexes its clauses in a vector database next to the permanent standard template. A contract_reviewer agent then uses semantic clause search to compare each vendor clause with its template counterpart. It reports deviations with actionable recommendations, and it can regenerate a corrected PDF that is stored and returned to the reviewer.\n\nThe demo covers two personas. David Kim, the Contract Reviewer, uploads contracts, reviews flagged clauses, and downloads the rectified document. Kate Ross, the Data Scientist, uses the Governance & Evaluation tab to run watsonx Orchestrate evaluations against a set of test cases. She tracks metrics such as journey success, tool-call precision and recall, and agent routing, and she can catch regressions when agent instructions change. The whole solution was built with IBM Bob using spec-driven development and IBM Building Blocks.",
+      "shortDescription": "AI assistant on IBM watsonx Orchestrate that compares vendor contracts against a standard template, flags clause deviations with recommendations, and regenerates a corrected PDF in one chat-based interface.",
+      "architecture_description": "The solution is built in four layers. A web portal gives contract reviewers and data scientists a single place to work. An application layer handles sign-in, contract upload, and document processing. An AI agent on IBM watsonx Orchestrate reviews contracts and calls two microservices, one for clause search and one for PDF correction. DataStax AstraDB (vector store) holds the clause embeddings and IBM Cloud Object Storage holds the contract PDFs. A governance component uses the watsonx Orchestrate evaluation capability to test and monitor the agent.",
+      "extrasBoxUrl": "https://ibm.box.com/s/cpo5w15kdqmloy0i9yyqtwxjlsxiiq5z",
+      "isLive": true,
+      "release_date": "2026-10-28"
+    },
+    {
+      "name": "Factory Pulse: Streamhouse Digital Twin for Manufacturing",
+      "slug": "factory-pulse-streamhouse-digital-twin-for-manufacturing",
+      "products": [
+        "IBM Confluent",
+        "IBM Bob",
+        "IBM watsonX.data"
+      ],
+      "buildingBlocks": [
+        "data.streamhouse",
+        "data.pipelines"
+      ],
+      "skills": [
+        "data-streaming-confluent",
+        "data-streaming-confluent-terraform"
+      ],
+      "codeRepo": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/data/streamhouse/serve/assets/streamhouse",
+      "workingDemoURL": "https://streamhouse-factory-pulse.2gamafpz9ir9.eu-de.codeengine.appdomain.cloud/",
+      "architecture": "architecture.png",
+      "specificationsRepo": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/data/streamhouse/serve/assets/streamhouse/docs",
+      "specificationsFlow": "",
+      "videos": [
+        {
+          "cosFileName": "factory-pulse-streamhouse-digital-twin-for-manufacturing-video-1.mp4"
+        }
+      ],
+      "screenshots": [
+        "home_page.png",
+        "screenshot-01.png",
+        "screenshot-02.png",
+        "screenshot-03.png"
+      ],
+      "longDescription": "Manufacturers run their plants in real time, but the data behind most decisions still arrives in batches. When a robot's bearing starts to wear, the warning signs sit in sensor data that nobody sees until the robot trips and the whole line stops. Every hour of unplanned downtime is lost output, and AI assistants built on yesterday's data can't say which asset needs attention right now. Factory Pulse shows how a Streamhouse on IBM Confluent closes that gap.\n\nFactory Pulse is a digital twin of six US plants and 36 robots, and each plant runs a different production line in 3D. A Node.js backend publishes schema-validated telemetry to IBM Confluent Kafka topics, with JSON Schema contracts held in Schema Registry. Apache Flink SQL on IBM Confluent turns the stream into predictive risk signals, 1-minute OEE windows and quality alerts, while Stream Governance adds lineage and discoverable data products. The serve layer gives AI agents live asset state through the Real-Time Context Engine over MCP, and Tableflow lands history as Apache Iceberg tables for IBM watsonx.data. The app also runs fully offline in the browser, so sellers can demo it anywhere.\n\nSellers inject scenarios such as bearing wear, thermal excursion, quality drift or a demand surge, and watch one robot react: vibration climbs, a predictive alert appears, and if nobody acts the robot trips and the conveyor holds the line. A context panel then answers which robot needs maintenance from the live snapshot, and an MCP tool explorer connects to a real Real-Time Context Engine endpoint when one is configured. The demo speaks to plant and operations leaders, data and integration architects, and AI teams who need trustworthy real-time context. It was built with IBM Bob from natural-language specifications, using Plan and Agent modes and automated tests.",
+      "shortDescription": "A live 3D factory digital twin that streams robot telemetry through IBM Confluent, spots failing robots before the line stops, and serves governed real-time context to AI agents.",
+      "architecture_description": "Factory Pulse has three layers. A Node.js backend simulates six plants and 36 robots, serializes every reading against a JSON Schema in Schema Registry, and publishes it to three IBM Confluent Kafka topics: factory-iot-telemetry, factory-asset-state and factory-maintenance-events. Apache Flink SQL on IBM Confluent continuously turns these streams into predictive risk signals (factory-risk-signals), 1-minute shift KPIs and quality alerts, while Stream Governance provides schema contracts, stream lineage, discoverable data products and Flink Topic Actions. In the serve layer, the Real-Time Context Engine exposes live asset state to AI agents such as watsonx Orchestrate over MCP, and Tableflow materializes topics as Apache Iceberg tables for IBM watsonx.data. The React and IBM Carbon front end renders a three.js digital twin fed by server-sent events, sends fault and surge scenarios back over REST, and falls back to an in-browser simulation when no backend is reachable.",
+      "extrasBoxUrl": "",
+      "isLive": true,
+      "release_date": "2026-10-30"
+    },
+    {
+      "name": "Observability with IBM Instana and IBM Headless Bob",
+      "slug": "observability-with-instana-and-ibm-headless-bob",
+      "products": [
+        "IBM Bob",
+        "IBM Instana",
+        "Red Hat OpenShift"
+      ],
+      "buildingBlocks": [
+        "automation.operate"
+      ],
+      "skills": [
+        "instana-bob-headless"
+      ],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/observability-with-instana-bob/demos/observability-with-instana-headless-bob",
+      "workingDemoURL": "https://instana-bob-demo.2ggouu1v5tr1.us-south.codeengine.appdomain.cloud/",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [
+        {
+          "cosFileName": "observability-with-instana-and-ibm-headless-bob-video-1.mp4"
+        }
+      ],
+      "screenshots": [
+        "home_page.png",
+        "screenshot-01.png",
+        "screenshot-02.png"
+      ],
+      "longDescription": "The Instana AI Assistant demonstrates the next generation of generative AI-powered observability and Site Reliability Engineering. This solution bridges IBM Instana APM via the Model Context Protocol (MCP) with IBM Bob Foundation Models (claude-opus-4-5). Operating in both live enterprise mode and an offline simulation engine with 5 injectable anomaly scenarios, it visualizes real-time OpenShift cluster topology with animated SVG Bézier splines, delivers live microservice health telemetry, executes multi-turn tool calling across 11 Instana APM tools, and generates instant Root Cause Analysis (RCA) and prioritized remediation steps for critical infrastructure and application outages.",
+      "shortDescription": "An autonomous Site Reliability Engineering console combining IBM Instana APM telemetry, interactive OpenShift Digital Twin topology, and multi-turn IBM Bob AI diagnostics to detect, diagnose, and remediate enterprise microservice incidents in seconds.",
+      "architecture_description": "The IBM Instana Autonomous SRE Platform is architected as a four-tier observability and generative AI solution featuring a React 18 frontend styled to the IBM Carbon v11 g100 dark theme with an interactive OpenShift SVG Digital Twin topology, real-time KPI dashboards, and an autonomous SRE chat interface.\n\nAt the center, an Express bridge server (Node.js 20 ESM) coordinates dual execution modes, seamlessly switching between an offline simulation engine with 5 injectable anomaly scenarios (STREAM_MODE=mock) and live enterprise telemetry streaming (STREAM_MODE=realtime).\n\nFor AI-driven operations, the bridge leverages the Model Context Protocol (MCP) to spawn the mcp-instana subprocess over STDIO JSON-RPC, exposing 11 APM tools to the IBM Bob Inference API (claude-opus-4-5) through a multi-turn autonomous diagnostic loop.\n\nFinally, the platform connects securely to an enterprise IBM Instana APM tenant to continuously correlate container metrics, database lock contention, and distributed trace spans across Red Hat OpenShift microservices with strict application-level tenant isolation.",
+      "extrasBoxUrl": "",
+      "isLive": true,
+      "release_date": "2026-11-06"
+    },
+    {
+      "name": "Autonomous RFP Response with Box Content Cloud and Headless Bob",
+      "slug": "autonomous-rfp-response-with-headless-bob-and-box",
+      "products": [
+        "IBM Bob",
+        "IBM watsonx.ai"
+      ],
+      "buildingBlocks": [
+        "ai.agents",
+        "ai.engineering",
+        "ai.govern"
+      ],
+      "skills": [
+        "agent-builder"
+      ],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/bob-box-rfp-demo",
+      "workingDemoURL": "https://rfp-demo.2gfppzsd2sff.us-east.codeengine.appdomain.cloud",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [
+        {
+          "cosFileName": "box_rfp_demo_final.mp4"
+        }
+      ],
+      "screenshots": [
+        "screenshot-1.png",
+        "screenshot-2.png",
+        "screenshot-3.png",
+        "screenshot-4.png",
+        "screenshot-5.png"
+      ],
+      "longDescription": "Enterprise sales engineering and proposal teams spend weeks manually triaging complex RFPs because essential customer context is scattered across disparate files throughout Box. Early discovery notes often conflict with formal technical spreadsheets, while late-breaking security addenda remain buried in unstructured folders. Conventional search and vector-based RAG pipelines often struggle with this complexity, as simple chunking can fragment intricate data tables, obscure sequential requirement hierarchies, and detach content from native permission boundaries. Overlooking these subtle discrepancies leads to inaccurate proposals, compliance exposure, and costly deal delays.\n\nThis solution positions IBM Bob as an autonomous intelligence layer directly on top of Box Content Cloud using the Model Context Protocol (MCP), enabling deep, live interaction with documents under native governance and access controls. Communicating over the Agent Communication Protocol (ACP) through a local Headless Bob runtime, the application holistically evaluates customer workspaces to surface requirement gaps and flag explicit open items rather than fabricating assumptions. Technical sellers collaborate in a version-controlled workspace to co-create grounded proposal drafts and presentation decks with speaker notes, complete with direct Box source citations and round-trip export into native Office formats. While demonstrated here for RFP acceleration, this decoupled MCP-and-agent architecture serves as a repeatable blueprint for any enterprise workflow requiring deep document synthesis, from contract analysis and compliance audits to technical discovery and executive briefings.",
+      "shortDescription": "Autonomously synthesize evidence-grounded RFP responses, gap analyses, and tailored presentation decks using enterprise documents in Box Content Cloud and headless IBM Bob. Replaces weeks of manual RFP triage with real-time, bi-directional document intelligence.",
+      "architecture_description": "The demo has four parts: a React 19 + TypeScript browser UI, a Node app server, Headless Bob, and Box Content Cloud.\nBrowser UI: The browser holds the Workspace Studio (Context tab, Ask Bob chat, artifact panel). It builds the RFP response .docx and presentation .pptx itself from the generated content.\nApp server: The server runs inside Vite, in vite.config.ts. It exposes /api/* routes that validate the request, cap its size and return generic errors. A basic-auth gate turns on for hosted deployments when APP_PASSWORD is set.\nHeadless Bob: For analysis, drafting and chat, the server sends a grounded prompt plus Box document text to Headless Bob (POST /runs) and parses the JSON that comes back. Bob reads Box content through box-mcp-runner.mjs, a stdio-to-HTTPS bridge to Box's hosted MCP server at mcp.box.com.\nBox: The server also reads folders and file text straight from the Box MCP server, and falls back to local sample content if Box is unreachable. Finished deliverables go back to a \"Generated RFP Responses\" folder in Box through the Box REST upload API.",
+      "extrasBoxUrl": "",
+      "isLive": true,
+      "release_date": "2026-11-10"
+    },
+    {
+      "name": "IBM Quantum Safe Explorer Bob Automation Workbench",
+      "slug": "ibm-quantum-safe-explorer-bob-automation-workbench",
+      "products": [
+        "IBM Bob",
+        "IBM Quantum Safe Explorer (QSE)"
+      ],
+      "buildingBlocks": [
+        "ai.engineering",
+        "automation.secure"
+      ],
+      "skills": [
+        "qse-bob-automation-workbench"
+      ],
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/qse-bob-automation-workbench",
+      "workingDemoURL": "https://qse-workbench-frontend.2gzj1q7cimpp.us-south.codeengine.appdomain.cloud/",
+      "architecture": "architecture.png",
+      "specificationsRepo": "",
+      "specificationsFlow": "",
+      "videos": [
+        {
+          "cosFileName": "ibm-quantum-safe-explorer-bob-automation-workbench-video-1.mp4"
+        }
+      ],
+      "screenshots": [
+        "home_page.png",
+        "screenshot-01.png",
+        "screenshot-02.png",
+        "screenshot-03.png",
+        "screenshot-04.png"
+      ],
+      "longDescription": "The IBM Quantum Safe Explorer Bob Automation Workbench is a web application that orchestrates quantum-safe analysis through Headless Bob, an IBM Bob Shell HTTP service. It connects three things: Bob, a GitHub repository, and the Quantum Safe Explorer (QSE) CLI.\n\nHow it works\n\n1. Connect Bob. Point the Workbench at Headless Bob and check the connection.\n2. Clone a repository. The Workbench clones a GitHub repository into an isolated workspace.\n3. Configure the QSE CLI. Locate and validate the CLI that Bob will run.\n4. Describe the task. Write the analysis you want in natural language.\n5. Watch it run. Follow the pipeline steps, Bob's log output and the run status in real time.\n6. Read the report. Bob's end-to-end report is retrieved, rendered and kept in an execution history. Download it as Markdown, PDF or JSON, together with the scan artifacts.",
+      "shortDescription": "A web app that runs quantum-safe cryptography analysis on a GitHub repository through Headless Bob and the Quantum Safe Explorer CLI, with live streaming and downloadable reports.",
+      "architecture_description": "The Workbench is a React single-page app served by NGINX, which also proxies /api requests to a Node.js and Express backend, with live updates streamed unbuffered over Server-Sent Events. The backend is layered into routes and controllers with zod validation, middleware for authentication, CSRF, roles and rate limiting, and services for Bob, repositories, the QSE CLI and reports, with all state kept in SQLite. An execution orchestrator drives each run through fixed steps: it validates the configuration, confirms the git checkout, runs the QSE CLI version check, builds the prompt, and then submits it to Headless Bob. Headless Bob runs in its own container and shares the workspaces volume and a read-only QSE CLI volume with the backend. The orchestrator talks to Bob through swappable adapters (REST threads or ACP), so another agent or CLI can be added without changing it. The final report comes only from files and answers that Bob returns, with the backend adding just factual execution details.",
+      "extrasBoxUrl": "",
+      "isLive": true,
+      "release_date": "2026-11-10"
+    }
+  ]
+}

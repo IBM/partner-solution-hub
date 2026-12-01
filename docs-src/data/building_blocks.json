@@ -1,0 +1,23 @@
+{
+    "building_blocks" :
+    [
+        { "ai" : [
+                { "agents" : "https://ibm-self-serve-assets.github.io/building-blocks-docs/ai-core/agents/" },
+                { "govern" : "https://ibm-self-serve-assets.github.io/building-blocks-docs/ai-core/govern/" },
+                { "engineering" : "https://ibm-self-serve-assets.github.io/building-blocks-docs/ai-core/engineering/" }
+            ]
+        },
+        { "data" : [
+                { "real-time" : "https://ibm-self-serve-assets.github.io/building-blocks-docs/data-core/real-time/" },
+                { "pipelines" : "https://ibm-self-serve-assets.github.io/building-blocks-docs/data-core/pipelines/" },
+                { "lakehouse" : "https://ibm-self-serve-assets.github.io/building-blocks-docs/data-core/lakehouse/" }
+            ]
+        },
+        { "automation" : [
+                { "operate" : "https://ibm-self-serve-assets.github.io/building-blocks-docs/automation-core/operate/" },
+                { "optimize" : "https://ibm-self-serve-assets.github.io/building-blocks-docs/automation-core/optimize/" },
+                { "secure" : "https://ibm-self-serve-assets.github.io/building-blocks-docs/automation-core/secure/" }
+            ]
+        }
+    ]
+}

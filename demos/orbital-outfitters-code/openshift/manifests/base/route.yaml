@@ -1,0 +1,18 @@
+#
+# ################## Copyright IBM Corp. 2026, All Rights Reserved.
+# # SPDX-License-Identifier: Apache-2.0#################
+#
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: orbital-suppliers
+  namespace: orbital-suppliers
+spec:
+  to:
+    kind: Service
+    name: frontend
+  port:
+    targetPort: 8080
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

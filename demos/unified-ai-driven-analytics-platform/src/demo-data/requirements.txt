@@ -1,0 +1,14 @@
+# Demo loaders (Lakehouse, Astra DB runbooks).
+# macOS Intel (x86): sentence-transformers pulls PyTorch 2.4+ which has no x86 Mac builds — see README "Notes / troubleshooting" for a version workaround.
+presto-python-client>=0.8.4
+requests>=2.33.0
+python-dotenv>=1.2.2
+PyYAML>=6.0
+astrapy>=2.0.1
+sentence-transformers>=2.2.0
+reportlab>=4.0.0
+pypdf>=3.1.0
+
+# Security: pin transitive deps to patched releases (Pillow via reportlab; certifi via requests)
+Pillow>=13.0.0
+certifi>=2026.10.23

@@ -1,0 +1,11 @@
+#
+# ################## Copyright IBM Corp. 2026, All Rights Reserved.
+# # SPDX-License-Identifier: Apache-2.0#################
+#
+folder_paths:
+  agents: ./agents
+  tools: ./tools
+  connections: ./connections
+  knowledge_bases: ./knowledge-bases
+  toolkits: ./toolkits
+  models: ./models

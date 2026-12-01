@@ -1,0 +1,11 @@
+client-env/
+.env
+.DS_Store
+__pycache__
+*node_modules
+AGENTS.md
+./bob/mcp.json
+package-lock.json
+uv.lock
+poetry.lock
+Pipfile.lock

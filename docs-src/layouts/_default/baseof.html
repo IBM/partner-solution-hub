@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+################## Copyright IBM Corp. 2026, All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0#################
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ .Title }}</title>
+
+  {{- $slug := .Params.slug -}}
+  {{- $demo := cond (ne $slug nil) (index (where hugo.Data.demos.demos "slug" $slug) 0) nil -}}
+  {{- if $demo -}}
+    {{- $title := $demo.name -}}
+    {{- $description := $demo.shortDescription -}}
+    {{- $firstImage := cond (gt (len $demo.screenshots) 0) (index $demo.screenshots 0) "" -}}
+    {{- $imgRes := cond (ne $firstImage "") (resources.Get (printf "demos/%s/%s" $demo.slug $firstImage)) nil -}}
+    <meta name="description" content="{{ $description }}">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{ .Permalink }}">
+    {{- if $imgRes }}
+    <meta property="og:image" content="{{ $imgRes.Permalink }}">
+    <meta name="twitter:image" content="{{ $imgRes.Permalink }}">
+    {{- end }}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+  {{- else -}}
+    <meta name="description" content="{{ .Site.Params.description | default .Site.Title }}">
+    <meta property="og:title" content="{{ .Title }}">
+    <meta property="og:description" content="{{ .Site.Params.description | default .Site.Title }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ .Title }}">
+  {{- end -}}
+
+  {{ $styles := resources.Get "css/styles.css" | fingerprint }}
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" crossorigin="anonymous">
+
+  {{- $segmentKey := os.Getenv "HUGO_SEGMENT_API_KEY" | default .Site.Params.segmentApiKey -}}
+  {{- if $segmentKey }}
+  <script>
+    !function(){var i="analytics",analytics=window[i]=window[i]||[];if(!analytics.initialize)if(analytics.invoked)window.console&&console.error&&console.error("Segment snippet included twice.");else{analytics.invoked=!0;analytics.methods=["trackSubmit","trackClick","trackLink","trackForm","pageview","identify","reset","group","track","ready","alias","debug","page","screen","once","off","on","addSourceMiddleware","addIntegrationMiddleware","setAnonymousId","addDestinationMiddleware","register"];analytics.factory=function(e){return function(){if(window[i].initialized)return window[i][e].apply(window[i],arguments);var n=Array.prototype.slice.call(arguments);if(["track","screen","alias","group","page","identify"].indexOf(e)>-1){var c=document.querySelector("link[rel='canonical']");n.push({__t:"bpc",c:c&&c.getAttribute("href")||void 0,p:location.pathname,u:location.href,s:location.search,t:document.title,r:document.referrer})}n.unshift(e);analytics.push(n);return analytics}};for(var n=0;n<analytics.methods.length;n++){var key=analytics.methods[n];analytics[key]=analytics.factory(key)}analytics.load=function(key,n){var t=document.createElement("script");t.type="text/javascript";t.async=!0;t.setAttribute("data-global-segment-analytics-key",i);t.src="https://cdn.segment.com/analytics.js/v1/" + key + "/analytics.min.js";var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r);analytics._loadOptions=n};analytics._writeKey="{{ $segmentKey }}";;analytics.SNIPPET_VERSION="5.2.0";
+    analytics.load("{{ $segmentKey }}");
+    analytics.page(document.title, {
+      productCodeType: "ibm build engineering",
+      productCode: "dsce2"
+    });
+    }}();
+  </script>
+  {{- end }}
+
+  {{- if $segmentKey }}
+  {{ $identify := resources.Get "js/identify.js" | fingerprint }}
+  <script src="{{ $identify.RelPermalink }}" integrity="{{ $identify.Data.Integrity }}" crossorigin="anonymous"></script>
+  {{- end }}
+</head>
+<body>
+  {{ partial "global-header.html" (dict "page" . "showBack" (.Params.showBack | default false) "showUseCases" (.Params.showUseCases | default false) "title" .Title) }}
+
+  {{ block "main" . }}{{ end }}
+
+  {{ $drawer := resources.Get "js/drawer.js" | fingerprint }}
+  <script src="{{ $drawer.RelPermalink }}" type="module" integrity="{{ $drawer.Data.Integrity }}" crossorigin="anonymous"></script>
+  {{ $slideshow := resources.Get "js/slideshow.js" | fingerprint }}
+  <script src="{{ $slideshow.RelPermalink }}" defer integrity="{{ $slideshow.Data.Integrity }}" crossorigin="anonymous"></script>
+  {{ $debugMode := resources.Get "js/debug-mode.js" | fingerprint }}
+  <script src="{{ $debugMode.RelPermalink }}" type="module" integrity="{{ $debugMode.Data.Integrity }}" crossorigin="anonymous"></script>
+</body>
+</html>

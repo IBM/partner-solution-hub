@@ -1,0 +1,39 @@
+<!--
+################## Copyright IBM Corp. 2026, All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0#################
+-->
+{{ define "main" }}
+  <div class="landing-wrapper">
+    <div class="landing-hero-panel">
+      <h1 class="landing-hero-headline">Accelerate and scale innovation with IBM technologies</h1>
+    </div>
+    <div class="landing-content-panel">
+      <p class="landing-intro-text">
+        <strong>Partner Solution Hub</strong> helps you explore, adapt, and build solutions with
+        <a href="https://ibm-self-serve-assets.github.io/building-blocks-docs/" target="_blank" rel="noopener">IBM Building Blocks</a>.
+        These use cases address a wide range of business and technical challenges with each including an interactive demo, system architecture, natural language specifications,
+        and source code to help you get started.
+      </p>
+      <p class="landing-intro-text">
+        Have a different challenge in mind?
+        <a href="https://github.com/IBM/partner-solution-hub/issues/new?template=contact-us.yml" target="_blank" rel="noopener">Contact us</a>,
+        and let’s build a solution together.
+      </p>
+      <a class="landing-cta-btn" href="{{ "demos/" | absURL }}">
+        Get Started &nbsp;&#8594;
+      </a>
+    </div>
+  </div>
+  <footer class="landing-footer">
+    <span class="landing-footer-left">Developed by IBM Build Engineering team</span>
+    <nav class="landing-footer-links" aria-label="Footer links">
+      <a href="https://www.ibm.com/privacy" target="_blank" rel="noopener">Privacy</a>
+      <span class="landing-footer-sep" aria-hidden="true">|</span>
+      <a href="https://www.ibm.com/legal" target="_blank" rel="noopener">Terms of use</a>
+      <span class="landing-footer-sep" aria-hidden="true">|</span>
+      <a href="https://www.ibm.com/accessibility" target="_blank" rel="noopener">Accessibility</a>
+    </nav>
+  </footer>
+{{ end }}
+
+

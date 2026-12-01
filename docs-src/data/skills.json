@@ -1,0 +1,53 @@
+{
+    "ai.agents" : [
+        { "name": "agent", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/agent" },
+        { "name": "agent-ops", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/agent-ops" },
+        { "name": "application-observability", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/application-observability" },
+        { "name": "cost-management", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/cost-management" }
+    ],
+    "ai.trust" : [
+        { "name": "real-time-guardrails", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/real-time-guardrails" },
+        { "name": "build-time-gen-ai-evals", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/build-time-gen-ai-evals" }
+    ],
+    "data.streamhouse" : [
+        { "name": "data-streaming-confluent", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/data-streaming-confluent" },
+        { "name": "data-streaming-confluent-terraform", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/data-streaming-confluent-terraform" },
+        { "name": "confluent-iac-terraform", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/confluent-iac-terraform" },
+        { "name": "udi-opensearch", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/udi-opensearch" },
+        { "name": "opensearch-vector-search", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/opensearch-vector-search" },
+        { "name": "astradb-nosql-design", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/astradb-nosql-design" },
+        { "name": "streamhouse-continuous-rag", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/streamhouse-continuous-rag" }
+    ],
+    "data.pipelines" : [
+        { "name": "data-ingestion-structured", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/data-ingestion-structured" },
+        { "name": "data-ingestion-unstructured", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/data-ingestion-unstructured" },
+        { "name": "data-quality-rules", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/data-quality-rules" },
+        { "name": "rag-pipeline-builder", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/rag-pipeline-builder" },
+        { "name": "rag-mcp-server-builder", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/rag-mcp-server-builder" },
+        { "name": "pipeline-standards", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/pipeline-standards" },
+        { "name": "sdd-pipeline-builder", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/sdd-pipeline-builder" },
+        { "name": "ttm-forecasting", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/ttm-forecasting" }
+    ],
+    "data.lakehouse" : [
+        { "name": "text2sql-metadata-enrichment", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/text2sql-metadata-enrichment" },
+        { "name": "text2sql-query-optimizer", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/text2sql-query-optimizer" },
+        { "name": "watsonxdata-lakehouse", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/watsonxdata-lakehouse" }
+    ],
+    "automation.operate" : [
+        { "name": "infrastructure-as-code-ansible", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/infrastructure-as-code-ansible" },
+        { "name": "infrastructure-as-code-terraform", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/infrastructure-as-code-terraform" },
+        { "name": "ibm-cloud", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/ibm-cloud" },
+        { "name": "maximo-code-optimization", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/maximo-code-optimization" },
+        { "name": "code-modernization-expert", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/code-modernization-expert" },
+        { "name": "code-modernization-java", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/code-modernization-java" },
+        { "name": "maximo-java-conversion", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/automation/operate/asset-management/bob-skills" },
+        { "name": "instana-bob-headless", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/instana-bob-headless" }
+    ],
+    "automation.optimize" : [
+        { "name": "automated-resource-mgmt-turbonomic", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/automated-resource-mgmt-turbonomic" },
+        { "name": "tech-financial-mgmt-finOps", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/tech-financial-mgmt-finOps" }
+    ],
+    "automation.secure" : [
+        { "name": "non-human-identity-vault", "url": "https://github.com/ibm-self-serve-assets/building-blocks/tree/main/ibm-bob/skills/non-human-identity-vault" }
+    ]
+}
