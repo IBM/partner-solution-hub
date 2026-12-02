@@ -16,7 +16,6 @@ succeeds; any error triggers a full rollback.
 
 import csv
 import hashlib
-import hmac
 import os
 import random
 import re
@@ -64,12 +63,18 @@ def _connect():
 
 
 def _password_hash(email: str) -> str:
-    text = email.lower().strip() + "_" + USER_PASSWORD
-    return hmac.new(
-        PASSWORD_HASH_SECRET.encode(),
-        text.encode(),
-        hashlib.sha256,
-    ).hexdigest()
+    # scrypt (N=16384, r=8, p=1, 32-byte key) -> 64 hex chars.
+    # Must match the verification logic in backend/routes/auth.js.
+    salt = f"{PASSWORD_HASH_SECRET}:{email.lower().strip()}"
+    return hashlib.scrypt(
+        USER_PASSWORD.encode(),
+        salt=salt.encode(),
+        n=16384,
+        r=8,
+        p=1,
+        dklen=32,
+        maxmem=64 * 1024 * 1024,
+    ).hex()
 
 
 def _reviewer_initials(review_text: str):

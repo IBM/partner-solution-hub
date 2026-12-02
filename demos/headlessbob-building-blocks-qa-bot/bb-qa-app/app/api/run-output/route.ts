@@ -7,6 +7,7 @@
 // Used as fallback when SSE stream connects after the run has already completed.
 
 import { NextRequest, NextResponse } from "next/server";
+import { safeId } from "@/lib/bob-client";
 
 // nosemgrep: nodejs-ssrf
 const BOB_URL: string = (() => {
@@ -21,9 +22,11 @@ const BOB_TOKEN = process.env.HEADLESSBOB_TOKEN ?? "";
 export async function GET(req: NextRequest) {
   const runId = req.nextUrl.searchParams.get("runId");
   if (!runId) return NextResponse.json({ error: "runId required" }, { status: 400 });
+  let runIdSafe: string;
+  try { runIdSafe = safeId(runId); } catch { return NextResponse.json({ error: "invalid runId" }, { status: 400 }); }
 
   try {
-    const res = await fetch(`${BOB_URL}/api/v1/runs/${runId}`, {
+    const res = await fetch(`${BOB_URL}/api/v1/runs/${runIdSafe}`, {
       headers: { Authorization: `Bearer ${BOB_TOKEN}` },
     });
     if (!res.ok) return NextResponse.json({ error: "Run not found" }, { status: 404 });

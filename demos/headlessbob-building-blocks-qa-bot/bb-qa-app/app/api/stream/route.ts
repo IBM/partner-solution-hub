@@ -9,6 +9,7 @@
 // the run already completed, all message.part chunks will be replayed in order.
 
 import { NextRequest } from "next/server";
+import { safeId } from "@/lib/bob-client";
 
 // nosemgrep: nodejs-ssrf
 const BOB_URL: string = (() => {
@@ -27,10 +28,12 @@ function encode(obj: object) {
 export async function GET(req: NextRequest) {
   const runId = req.nextUrl.searchParams.get("runId");
   if (!runId) return new Response("runId required", { status: 400 });
+  let runIdSafe: string;
+  try { runIdSafe = safeId(runId); } catch { return new Response("invalid runId", { status: 400 }); }
 
   // Always connect to Bob's live SSE — it replays all stored events from the beginning,
   // so we get every message.part chunk even if the run already completed.
-  const upstream = await fetch(`${BOB_URL}/api/v1/runs/${runId}/events`, {
+  const upstream = await fetch(`${BOB_URL}/api/v1/runs/${runIdSafe}/events`, {
     headers: {
       Authorization: `Bearer ${BOB_TOKEN}`,
       Accept: "text/event-stream",
@@ -39,7 +42,7 @@ export async function GET(req: NextRequest) {
 
   if (!upstream.ok || !upstream.body) {
     // Fallback: fetch run output directly
-    const runRes = await fetch(`${BOB_URL}/api/v1/runs/${runId}`, {
+    const runRes = await fetch(`${BOB_URL}/api/v1/runs/${runIdSafe}`, {
       headers: { Authorization: `Bearer ${BOB_TOKEN}` },
     });
     const run = runRes.ok ? await runRes.json() : null;

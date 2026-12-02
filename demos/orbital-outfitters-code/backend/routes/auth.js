@@ -4,11 +4,13 @@
 */
 import { Router } from 'express';
 import crypto from 'crypto';
+import { promisify } from 'util';
 import jwt from 'jsonwebtoken';
 import requireAuth from '../middleware/auth.js';
 import { query } from '../db/pool.js';
 
 const router = Router();
+const scrypt = promisify(crypto.scrypt);
 
 const userSelect = `
   SELECT user_id, first_name, last_name, email, username, area_code, phone,
@@ -46,12 +48,13 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
-    const digest = crypto
-      .createHmac('sha256', process.env.PASSWORD_HASH_SECRET)
-      .update(`${emailLower ?? user.email.toLowerCase().trim()}_${password}`)
-      .digest('hex');
+    // scrypt (N=16384, r=8, p=1, 32-byte key); salt is bound to the user's email
+    // and the server secret. Must match _password_hash() in db/seed.py.
+    const salt = `${process.env.PASSWORD_HASH_SECRET}:${emailLower ?? user.email.toLowerCase().trim()}`;
+    const derived = await scrypt(String(password), salt, 32);
+    const stored = Buffer.from(String(user.password_hash), 'hex');
 
-    if (digest !== user.password_hash) {
+    if (stored.length !== derived.length || !crypto.timingSafeEqual(derived, stored)) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 

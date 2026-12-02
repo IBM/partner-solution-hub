@@ -19,6 +19,7 @@ const express   = require('express');
 const http      = require('http');
 const WebSocket = require('ws');
 const cors      = require('cors');
+const rateLimit = require('express-rate-limit');
 const path      = require('path');
 const fs        = require('fs');
 const csv       = require('csv-parser');
@@ -430,8 +431,11 @@ function startTicker() {
 // ── Static frontend build ─────────────────────────────────────────────────────
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Rate-limit the SPA fallback, which performs a file system read (sendFile)
+const spaLimiter = rateLimit({ windowMs: 60 * 1000, limit: 300, standardHeaders: true, legacyHeaders: false });
+
 // SPA fallback — must come after all API routes
-app.use((req, res, next) => {
+app.use(spaLimiter, (req, res, next) => {
   if (path.extname(req.path)) return next();
   if (req.path.startsWith('/health') || req.path.startsWith('/ws')) return next();
   res.sendFile(path.join(__dirname, 'public', 'index.html'), (err) => {

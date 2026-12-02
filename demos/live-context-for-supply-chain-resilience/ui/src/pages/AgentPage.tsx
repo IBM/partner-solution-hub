@@ -1740,8 +1740,9 @@ export const AgentPage: React.FC = () => {
     const stepLabels = route?.steps ?? DEFAULT_STEPS;
 
     // Use a monotonic counter so user + agent IDs are never the same timestamp
-    const uid = `stub-u-${Date.now()}-${Math.random()}`;
-    const pid = `stub-a-${Date.now()}-${Math.random()}`;
+    const nonce = () => crypto.getRandomValues(new Uint32Array(2)).join('-');
+    const uid = `stub-u-${Date.now()}-${nonce()}`;
+    const pid = `stub-a-${Date.now()}-${nonce()}`;
 
     setMessages(prev => [...prev, { id: uid, role: 'user', text }]);
     setLoading(true);

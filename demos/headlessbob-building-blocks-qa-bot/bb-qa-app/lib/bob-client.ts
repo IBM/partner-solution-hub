@@ -29,6 +29,13 @@ const BOB_URL: string = (() => {
 })();
 const BOB_TOKEN = process.env.HEADLESSBOB_TOKEN ?? "";
 
+// Path-segment IDs come from callers (ultimately request input). Restrict them to a
+// safe charset and encode them so they can never alter the upstream URL path.
+export function safeId(id: string): string {
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(id)) throw new Error("Invalid identifier");
+  return encodeURIComponent(id);
+}
+
 function headers(extra: Record<string, string> = {}) {
   return {
     Authorization: `Bearer ${BOB_TOKEN}`,
@@ -56,7 +63,7 @@ export async function listThreads(): Promise<{ items?: Array<{ id: string; title
 }
 
 export async function deleteThread(threadId: string): Promise<void> {
-  await fetch(`${BOB_URL}/api/v1/threads/${threadId}`, {
+  await fetch(`${BOB_URL}/api/v1/threads/${safeId(threadId)}`, {
     method: "DELETE",
     headers: headers(),
   });
@@ -67,7 +74,7 @@ export async function sendMessage(
   content: string,
   idempotencyKey?: string
 ): Promise<{ run: { run_id: string }; events_url: string }> {
-  const res = await fetch(`${BOB_URL}/api/v1/threads/${threadId}/messages`, {
+  const res = await fetch(`${BOB_URL}/api/v1/threads/${safeId(threadId)}/messages`, {
     method: "POST",
     headers: headers(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
     body: JSON.stringify({ content }),
@@ -80,7 +87,7 @@ export async function sendMessage(
 }
 
 export async function getRunStatus(runId: string) {
-  const res = await fetch(`${BOB_URL}/api/v1/runs/${runId}`, {
+  const res = await fetch(`${BOB_URL}/api/v1/runs/${safeId(runId)}`, {
     headers: headers(),
   });
   if (!res.ok) throw new Error(`Failed to get run: ${res.status}`);
@@ -88,7 +95,7 @@ export async function getRunStatus(runId: string) {
 }
 
 export async function getThreadMessages(threadId: string) {
-  const res = await fetch(`${BOB_URL}/api/v1/threads/${threadId}/messages`, {
+  const res = await fetch(`${BOB_URL}/api/v1/threads/${safeId(threadId)}/messages`, {
     headers: headers(),
   });
   if (!res.ok) return { turns: [] };
@@ -96,7 +103,7 @@ export async function getThreadMessages(threadId: string) {
 }
 
 export function streamRunEvents(runId: string): Response {
-  return fetch(`${BOB_URL}/api/v1/runs/${runId}/events`, {
+  return fetch(`${BOB_URL}/api/v1/runs/${safeId(runId)}/events`, {
     headers: { ...headers(), Accept: "text/event-stream" },
   }) as unknown as Response;
 }
