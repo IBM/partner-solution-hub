@@ -1,9 +1,12 @@
-client-env/
-.env
+# Ignore all .env* as we've had miscommits like .env.backup
+# When making a .env template, call it env.template or similar
+.env*
+
 .DS_Store
 __pycache__
 *node_modules
 AGENTS.md
+client-env
 ./bob/mcp.json
 package-lock.json
 uv.lock
