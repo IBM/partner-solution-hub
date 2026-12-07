@@ -251,7 +251,7 @@
       "buildingBlocks": ["ai.engineering", "automation.operate"],
       "skills": [],
       "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/a2-d2-aerial-analysis-and-drone-detection",
-      "workingDemoURL": "https://a2d2-dsce-demo.238gevk7k509.us-south.codeengine.appdomain.cloud/",
+      "workingDemoURL": "https://a2-d2-demo.2hzf6przafd3.us-south.codeengine.appdomain.cloud/",
       "architecture": "architecture.png",
       "specificationsRepo": "",
       "specificationsFlow": "",
