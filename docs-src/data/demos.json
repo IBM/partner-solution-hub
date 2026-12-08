@@ -67,7 +67,7 @@
       "products": ["IBM watsonX.data", "IBM DataStax", "IBM Confluent"],
       "buildingBlocks": ["ai.agents", "data.streamhouse", "data.lakehouse"],
       "skills": ["agent", "data-streaming-confluent"],
-      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/Unified_AI_Driven_Analytics_Platform",
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/unified-ai-driven-analytics-platform",
       "specificationsRepo": "",
       "specificationsFlow": "",
       "videos": [{ "cosFileName": "nexusiq_demo.mp4", "thumbnail": "nexusiq_demo_thumbnail.jpg" }],
@@ -221,7 +221,7 @@
         "screenshot-03.jpg",
         "screenshot-04.jpg",
         "screenshot-05.jpg",
-        "screenshot-06.jpg",
+        "screenshot-06.png",
         "screenshot-07.jpg",
         "screenshot-08.png",
         "screenshot-09.jpg"
@@ -391,7 +391,7 @@
       "name": "Semantic Product Search with Vector Search Builder and IBM Bob",
       "slug": "semantic-product-search-with-vector-search-builder-and-ibm-bob",
       "owner": "mukoubuchi",
-      "products": [],
+      "products": ["IBM watsonX.data"],
       "buildingBlocks": ["data.lakehouse"],
       "skills": [],
       "codeRepo": "https://github.com/mukoubuchi/vector-search-hands-on",
@@ -599,7 +599,7 @@
       "skills": [
         "instana-bob-headless"
       ],
-      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/observability-with-instana-bob/demos/observability-with-instana-headless-bob",
+      "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/observability-with-instana-headless-bob",
       "workingDemoURL": "https://instana-bob-demo.2ggouu1v5tr1.us-south.codeengine.appdomain.cloud/",
       "architecture": "architecture.png",
       "specificationsRepo": "",
