@@ -209,6 +209,7 @@ customModes:
 
         name            (string)  Full display name from issue field id="demo_name".
         slug            (string)  Derived from name as described above.
+        owner           (string)  Derived from GitHub username in GH issue
         products        (array)   From issue field id="products". Must use exact
                                   strings that match keys in products.json.
                                   Unknown products must also be added to

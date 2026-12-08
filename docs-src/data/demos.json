@@ -3,6 +3,7 @@
     {
       "name": "Intelligent Cold Chain Logistics",
       "slug": "intelligent-cold-chain-logistics",
+      "owner": "utkarsh1012",
       "products": ["IBM watsonX Orchestrate", "Red Hat OpenShift", "IBM Turbonomic", "IBM Instana"],
       "buildingBlocks": ["ai.agents", "automation.optimize"],
       "skills": ["agent", "apm-instana"],
@@ -23,6 +24,7 @@
     {
       "name": "Spec-Driven Development With IBM Bob",
       "slug": "spec-driven-development-with-ibm-bob",
+      "owner": "biosopher",
       "products": ["IBM watsonX Orchestrate", "OpenSearch", "Red Hat OpenShift", "IBM Cloud", "HashiCorp Terraform"],
       "buildingBlocks": ["ai.agents", "ai.engineering", "automation.operate", "automation.optimize", "data.pipelines", "data.lakehouse"],
       "skills": ["agent", "data-streaming-confluent", "ibm-cloud", "infrastructure-as-code-terraform", "udi-opensearch"],
@@ -42,6 +44,7 @@
     {
       "name": "Agentic Security Operations Center",
       "slug": "agentic-security-operations-center",
+      "owner": "biosopher",
       "products": ["IBM watsonx Orchestrate", "IBM watsonx.ai", "IBM QRadar"],
       "buildingBlocks": ["ai.agents", "automation.secure"],
       "skills": ["agent-builder"],
@@ -60,6 +63,7 @@
     {
       "name": "NexusIQ - Intelligent Operations Platform",
       "slug": "nexusiq-intelligent-operations-platform",
+      "owner": "biosopher",
       "products": ["IBM watsonX.data", "IBM DataStax", "IBM Confluent"],
       "buildingBlocks": ["ai.agents", "data.streamhouse", "data.lakehouse"],
       "skills": ["agent", "data-streaming-confluent"],
@@ -77,6 +81,7 @@
     {
       "name": "AI Secret Management and Modernization",
       "slug": "ai-secret-management-and-modernization",
+      "owner": "sunilmanika",
       "products": ["HashiCorp Vault Radar", "HashiCorp Vault"],
       "buildingBlocks": ["automation.secure"],
       "skills": ["non-human-identity-vault"],
@@ -97,6 +102,7 @@
     {
       "name": "Intelligent Asset Management Knowledge Hub with Maximo",
       "slug": "intelligent-asset-management-knowledge-hub-with-bob-and-maximo",
+      "owner": "megha-jingar1",
       "products": ["IBM watsonx.ai", "IBM Maximo Application Suite", "IBM COS"],
       "buildingBlocks": ["ai.agents", "data.streamhouse", "data.pipelines"],
       "skills": ["agent", "data-streaming-confluent", "rag-pipeline-builder"],
@@ -119,6 +125,7 @@
     {
       "name": "Real-Time Seller Motivation — Streaming on IBM Confluent",
       "slug": "real-time-seller-motivation-streaming-on-ibm-confluent",
+      "owner": "shivam6693",
       "products": ["IBM Cloud Code Engine", "IBM Cloud Object Storage", "IBM Confluent", "IBM DataStax", "IBM watsonX.data", "IBM watsonx.ai"],
       "buildingBlocks": ["ai.engineering", "automation.operate", "data.streamhouse", "data.lakehouse"],
       "skills": [],
@@ -143,6 +150,7 @@
     {
       "name": "Real-Time Supply Chain Risk Control Tower with Confluent",
       "slug": "real-time-supply-chain-risk-control-tower-with-bob-and-confluent",
+      "owner": "himangshumech",
       "products": ["IBM watsonx.ai", "IBM Confluent"],
       "buildingBlocks": ["ai.agents", "data.streamhouse", "data.pipelines"],
       "skills": ["agent", "data-streaming-confluent", "rag-pipeline-builder"],
@@ -167,6 +175,7 @@
     {
       "name": "Live Context for Supply Chain Resilience",
       "slug": "live-context-for-supply-chain-resilience",
+      "owner": "himangshumech",
       "products": ["IBM watsonX Orchestrate", "IBM watsonx.ai", "IBM Confluent"],
       "buildingBlocks": ["ai.agents", "data.streamhouse", "data.pipelines"],
       "skills": ["agent-builder", "data-streaming-confluent", "udi-opensearch", "infrastructure-as-code-terraform"],
@@ -187,6 +196,7 @@
     {
       "name": "DPDP Act Compliance Journey",
       "slug": "dpdp-act-compliance-journey",
+      "owner": "padwalsagar3",
       "products": [
         "IBM Security Verify",
         "IBM Guardium Discover and Classify",
@@ -226,6 +236,7 @@
     {
       "name": "SRE Copilot",
       "slug": "sre-copilot",
+      "owner": "dheeraj-arremsetty",
       "products": ["IBM watsonX Orchestrate"],
       "buildingBlocks": ["ai.agents", "ai.govern"],
       "skills": ["agent"],
@@ -247,6 +258,7 @@
     {
       "name": "A2-D2 — Aerial Analysis & Drone Detection",
       "slug": "a2-d2-aerial-analysis-and-drone-detection",
+      "owner": "dptiwari-ibm",
       "products": ["IBM watsonx.ai", "IBM Cloud Code Engine", "Database for MongoDB"],
       "buildingBlocks": ["ai.engineering", "automation.operate"],
       "skills": [],
@@ -268,6 +280,7 @@
     {
       "name": "Building Blocks Q&A Using Headless IBM Bob",
       "slug": "headlessbob-building-blocks-qa-bot",
+      "owner": "dheeraj-arremsetty",
       "products": ["IBM Bob"],
       "buildingBlocks": ["ai.engineering"],
       "skills": [],
@@ -289,6 +302,7 @@
     {
       "name": "FactoryPulse — Continuous RAG on Confluent Cloud Streamhouse",
       "slug": "factorypulse-continuous-rag-on-confluent-cloud-streamhouse",
+      "owner": "himangshumech",
       "products": ["IBM watsonx.ai", "IBM Cloud Code Engine", "IBM Confluent"],
       "buildingBlocks": ["data.streamhouse", "data.pipelines", "data.lakehouse"],
       "skills": ["streamhouse-continuous-rag", "data-streaming-confluent"],
@@ -310,6 +324,7 @@
     {
       "name": "IBM Bob inside Slack",
       "slug": "ibm-bob-inside-slack",
+      "owner": "shima-r-moghaddam",
       "products": ["IBM Bob"],
       "buildingBlocks": ["ai.engineering"],
       "skills": ["headless-bob"],
@@ -331,6 +346,7 @@
     {
       "name": "Agent Ops: Build Agents You Can Trust",
       "slug": "agent-ops-build-agents-you-can-trust",
+      "owner": "shima-r-moghaddam",
       "products": ["IBM watsonX Orchestrate"],
       "buildingBlocks": ["ai.govern"],
       "skills": ["agent-ops"],
@@ -352,6 +368,7 @@
     {
       "name": "Real-Time AI Guardrails",
       "slug": "real-time-ai-guardrails",
+      "owner": "shima-r-moghaddam",
       "products": ["IBM watsonX Governance", "IBM watsonx.ai"],
       "buildingBlocks": ["ai.govern"],
       "skills": ["real-time-guardrails"],
@@ -373,6 +390,7 @@
     {
       "name": "Semantic Product Search with Vector Search Builder and IBM Bob",
       "slug": "semantic-product-search-with-vector-search-builder-and-ibm-bob",
+      "owner": "mukoubuchi",
       "products": [],
       "buildingBlocks": ["data.lakehouse"],
       "skills": [],
@@ -394,6 +412,7 @@
     {
       "name": "FinOps Intelligence",
       "slug": "finops-intelligence",
+      "owner": "sunilmanika",
       "products": ["IBM Apptio", "IBM Turbonomic"],
       "buildingBlocks": ["automation.optimize"],
       "skills": ["automated-resource-mgmt-turbonomic"],
@@ -415,6 +434,7 @@
     {
       "name": "AI-Powered Maximo Automation Script Optimization with IBM Bob",
       "slug": "ai-powered-maximo-automation-script-optimization-with-ibm-bob",
+      "owner": "megha-jingar1",
       "products": ["IBM Bob", "IBM Maximo Application Suite", "IBM Maximo Manage"],
       "buildingBlocks": ["ai.engineering", "automation.optimize"],
       "skills": ["maximo-code-optimization"],
@@ -436,6 +456,7 @@
     {
       "name": "AI-Powered Legacy Java-to-Maximo Automation Script Conversion with IBM Bob",
       "slug": "ai-powered-legacy-java-to-maximo-automation-script-conversion-with-ibm-bob",
+      "owner": "megha-jingar1",
       "products": ["IBM Bob", "IBM Maximo Application Suite", "IBM Maximo Manage"],
       "buildingBlocks": ["automation.operate"],
       "skills": ["maximo-java-conversion"],
@@ -456,6 +477,7 @@
     {
       "name": "Predictive Hospital Campus Resilience During Severe Weather",
       "slug": "predictive-hospital-campus-resilience",
+      "owner": "ashlynbain-ibm",
       "products": [
         "IBM watsonX Orchestrate",
         "IBM watsonx.ai",
@@ -492,6 +514,7 @@
     {
       "name": "Contract Review Assistant",
       "slug": "contract-review-assistant",
+      "owner": "utkarsh1012",
       "products": [
         "IBM watsonX Orchestrate",
         "IBM Cloud Object Storage",
@@ -524,6 +547,7 @@
     {
       "name": "Factory Pulse: Streamhouse Digital Twin for Manufacturing",
       "slug": "factory-pulse-streamhouse-digital-twin-for-manufacturing",
+      "owner": "himangshumech",
       "products": [
         "IBM Confluent",
         "IBM Bob",
@@ -563,6 +587,7 @@
     {
       "name": "Observability with IBM Instana and IBM Headless Bob",
       "slug": "observability-with-instana-and-ibm-headless-bob",
+      "owner": "sunilmanika",
       "products": [
         "IBM Bob",
         "IBM Instana",
@@ -599,6 +624,7 @@
     {
       "name": "Autonomous RFP Response with Box Content Cloud and Headless Bob",
       "slug": "autonomous-rfp-response-with-headless-bob-and-box",
+      "owner": "anjalinugg4",
       "products": [
         "IBM Bob",
         "IBM watsonx.ai"
@@ -638,6 +664,7 @@
     {
       "name": "IBM Quantum Safe Explorer Bob Automation Workbench",
       "slug": "ibm-quantum-safe-explorer-bob-automation-workbench",
+      "owner": "sunilmanika",
       "products": [
         "IBM Bob",
         "IBM Quantum Safe Explorer (QSE)"
