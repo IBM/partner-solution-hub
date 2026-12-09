@@ -44,7 +44,7 @@
     {
       "name": "Agentic Security Operations Center",
       "slug": "agentic-security-operations-center",
-      "owner": "biosopher",
+      "owner": "prani21",
       "products": ["IBM watsonx Orchestrate", "IBM watsonx.ai", "IBM QRadar"],
       "buildingBlocks": ["ai.agents", "automation.secure"],
       "skills": ["agent-builder"],
@@ -63,7 +63,7 @@
     {
       "name": "NexusIQ - Intelligent Operations Platform",
       "slug": "nexusiq-intelligent-operations-platform",
-      "owner": "biosopher",
+      "owner": "bhargavdmankad",
       "products": ["IBM watsonX.data", "IBM DataStax", "IBM Confluent"],
       "buildingBlocks": ["ai.agents", "data.streamhouse", "data.lakehouse"],
       "skills": ["agent", "data-streaming-confluent"],
