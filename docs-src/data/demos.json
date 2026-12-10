@@ -373,7 +373,7 @@
       "buildingBlocks": ["ai.govern"],
       "skills": ["real-time-guardrails"],
       "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/ai-guardrails",
-      "workingDemoURL": "https://dsce-prod-ce-wtx-real-time-ai-guardrails.1op8ay1afyb7.us-south.codeengine.appdomain.cloud",
+      "workingDemoURL": "https://real-time-ai-guardrails.23rbzktsxcbt.us-south.codeengine.appdomain.cloud",
       "architecture": "architecture.png",
       "specificationsRepo": "",
       "specificationsFlow": "",
