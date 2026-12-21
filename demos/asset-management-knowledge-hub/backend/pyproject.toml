@@ -37,8 +37,7 @@ dependencies = [
     "playwright>=1.44",           # spiderbot
 
     # Configuration & utilities
-    "python-dotenv>=1.0",
-    "zod-python>=0.1",            # optional schema validation
+    "python-dotenv>=1.0"
 ]
 
 [project.optional-dependencies]
