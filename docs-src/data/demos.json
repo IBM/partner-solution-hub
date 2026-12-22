@@ -600,7 +600,7 @@
         "instana-bob-headless"
       ],
       "codeRepo": "https://github.com/IBM/partner-solution-hub/tree/main/demos/observability-with-instana-headless-bob",
-      "workingDemoURL": "https://instana-bob-demo.2ggouu1v5tr1.us-south.codeengine.appdomain.cloud/",
+      "workingDemoURL": "https://instana-bob-observability.2ha1eu7a1si0.us-south.codeengine.appdomain.cloud",
       "architecture": "architecture.png",
       "specificationsRepo": "",
       "specificationsFlow": "",
