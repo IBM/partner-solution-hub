@@ -1,5 +1,5 @@
 ibm-watsonx-orchestrate>=1.0.0,<3
-astrapy==2.3.2
+astrapy==2.3.3
 pymupdf==1.28.2
 ibm-cos-sdk==2.16.2
 python-dotenv==1.2.4

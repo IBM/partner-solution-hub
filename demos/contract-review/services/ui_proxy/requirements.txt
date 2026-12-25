@@ -6,5 +6,5 @@ python-dotenv==1.2.4
 pydantic==2.14.1
 # Ingestion dependencies (proxy now handles COS + AstraDB directly)
 ibm-cos-sdk==2.16.2
-astrapy==2.3.2
+astrapy==2.3.3
 pymupdf==1.28.2
