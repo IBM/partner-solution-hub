@@ -1,4 +1,4 @@
-FROM opensearchproject/opensearch:2.13.0
+FROM opensearchproject/opensearch:2.19.9
 
 ENV discovery.type=single-node \
     DISABLE_SECURITY_PLUGIN=true \
