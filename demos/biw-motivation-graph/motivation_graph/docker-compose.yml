@@ -74,7 +74,7 @@ services:
 
   # ── B2a: Cassandra / IBM DataStax ─────────────────────────────────────────
   cassandra:
-    image: cassandra:5.0
+    image: cassandra:6.0
     ports:
       - "9042:9042"
     mem_limit: 640m
