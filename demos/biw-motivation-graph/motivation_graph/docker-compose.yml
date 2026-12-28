@@ -160,7 +160,7 @@ services:
 
   # ── B3/B4: Trino / watsonx.data Presto ────────────────────────────────────
   trino:
-    image: trinodb/trino:476
+    image: trinodb/trino:484
     depends_on:
       # service_started (not service_healthy) — iceberg-rest is up in <2s
       # but its image has no curl/wget so the health check always fails.
