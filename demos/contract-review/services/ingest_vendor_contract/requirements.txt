@@ -6,4 +6,4 @@ python-dotenv==1.2.5
 # ── local test server only ────────────────────────────────────────────────────
 fastapi==0.162.0
 uvicorn==0.54.0
-python-multipart==0.0.32
+python-multipart==0.0.37
