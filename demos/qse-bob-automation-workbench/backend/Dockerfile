@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM node:24-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -7,7 +7,7 @@ COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
 RUN npm run build && npm prune --omit=dev
 
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 # git: repository cloning (invoked with argument arrays, never through a shell)
 # tini: PID 1 signal forwarding and zombie reaping for git child processes
 # JAVA_PACKAGE: the QSE CLI is validated inside this container, so any runtime it needs must exist here.

@@ -7,7 +7,7 @@
 # Secrets are NOT baked in.
 
 # ── Stage 1: build the UI ─────────────────────────────────────────────────────
-FROM node:20-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0 AS ui-build
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS ui-build
 WORKDIR /build
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
@@ -17,14 +17,14 @@ COPY src ./src
 RUN npm run build
 
 # ── Stage 2: bridge dependencies (production only) ───────────────────────────
-FROM node:20-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0 AS bridge-deps
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS bridge-deps
 WORKDIR /bridge
 ENV NODE_ENV=production
 COPY server/package.json server/package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund
 
 # ── Stage 3: runtime ──────────────────────────────────────────────────────────
-FROM node:20-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0 AS runtime
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS runtime
 ENV NODE_ENV=production
 
 # Python + uv are required because the bridge spawns `mcp-instana` over stdio.
