@@ -1,4 +1,4 @@
-pydantic==2.13.3
+pydantic==2.14.4
 requests
 mailjet-rest
 pyyaml
