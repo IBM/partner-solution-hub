@@ -17,7 +17,7 @@ kafka-python>=2.3.2                                  # fallback / CI-friendly pu
 # ── v2 DataFabric — Cassandra / IBM DataStax ──────────────────────────────────
 # IBM product: IBM DataStax Enterprise
 # OSS fallback: Apache Cassandra
-cassandra-driver==3.29.2
+cassandra-driver==3.30.1
 
 # ── v2 DataFabric — Iceberg + Object Store ───────────────────────────────────
 # IBM product: watsonx.data lakehouse on IBM COS (S3-compatible)
