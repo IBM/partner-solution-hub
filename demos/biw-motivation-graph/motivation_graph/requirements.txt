@@ -30,7 +30,7 @@ minio==7.2.20               # MinIO Python SDK (OSS / local dev)
 # ── v2 DataFabric — Trino / watsonx.data Presto ──────────────────────────────
 # IBM product: watsonx.data (Presto engine — same Trino lineage)
 # OSS fallback: local Trino container
-trino==0.335.0
+trino==0.341.0
 
 # ── v2 DataFabric — Optional AI tier (off by default) ────────────────────────
 # openai==1.82.1              # optional — for Ollama / watsonx.ai BYOM endpoint
