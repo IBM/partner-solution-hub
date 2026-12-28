@@ -2,7 +2,7 @@
 # Optimized for production deployment on OpenShift
 
 # Stage 1: Builder
-FROM python:3.12-slim as builder
+FROM python:3.15-slim as builder
 
 # Set working directory
 WORKDIR /build
@@ -20,7 +20,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --user -r requirements.txt
 
 # Stage 2: Runtime
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 # Set working directory
 WORKDIR /app

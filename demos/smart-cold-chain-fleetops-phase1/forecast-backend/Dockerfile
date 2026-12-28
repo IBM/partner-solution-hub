@@ -1,7 +1,7 @@
 # ============================================================================
 # Stage 1: Download TTM Model (Native Platform - ARM64 on M4 Mac)
 # ============================================================================
-FROM python:3.11-slim AS model-downloader
+FROM python:3.15-slim AS model-downloader
 
 WORKDIR /app
 
@@ -27,7 +27,7 @@ RUN python -c "from tsfm_public import TinyTimeMixerForPrediction; \
 # ============================================================================
 # Stage 2: Final Application Image (AMD64 for OpenShift)
 # ============================================================================
-FROM --platform=linux/amd64 python:3.11-slim
+FROM --platform=linux/amd64 python:3.15-slim
 
 WORKDIR /app
 

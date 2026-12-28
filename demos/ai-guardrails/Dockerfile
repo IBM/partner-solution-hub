@@ -2,7 +2,7 @@
 # Serves the Dash app through gunicorn, so Flask/Werkzeug debug mode and the
 # interactive debugger can never be enabled in this image.
 # ibm-watsonx-gov publishes x86_64 Linux wheels only, so pin the platform (Code Engine builds on amd64).
-FROM --platform=linux/amd64 python:3.12-slim
+FROM --platform=linux/amd64 python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

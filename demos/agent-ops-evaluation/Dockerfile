@@ -7,7 +7,7 @@ RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 RUN npm run build
 
-FROM python:3.12-slim
+FROM python:3.15-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     RUN_ROOT=/tmp/agentops-d1-runs STATIC_DIR=/app/frontend/dist HOME=/home/app
 RUN useradd --create-home --uid 1001 app

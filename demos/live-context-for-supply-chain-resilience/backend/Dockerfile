@@ -2,7 +2,7 @@
 # Production image for the FastAPI backend (Turnaround Supply Chain Intelligence)
 # Target: IBM Cloud Code Engine
 
-FROM python:3.11-slim AS base
+FROM python:3.15-slim AS base
 
 # ── System deps ──────────────────────────────────────────────────────────────
 # librdkafka is bundled inside the confluent-kafka wheel (manylinux), so no
