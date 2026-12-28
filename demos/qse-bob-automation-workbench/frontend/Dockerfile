@@ -12,7 +12,7 @@ ARG VITE_DEFAULT_PASSWORD=""
 RUN npx vite build
 
 # Unprivileged NGINX (uid 101). Listens on 8080; the TLS override also listens on 8443.
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 COPY --from=build /app/dist /usr/share/nginx/html
 # Build context is the project root (docker-compose.yml: context ".."), which works with the classic builder too.
 # The image entrypoint renders /etc/nginx/templates/*.template into /etc/nginx/conf.d with envsubst.
