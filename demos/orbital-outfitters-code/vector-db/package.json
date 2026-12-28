@@ -8,7 +8,7 @@
   "dependencies": {
     "@opensearch-project/opensearch": "^2",
     "@xenova/transformers": "^2",
-    "dotenv": "^16",
+    "dotenv": "^18.0.0",
     "pg": "^8"
   }
 }
