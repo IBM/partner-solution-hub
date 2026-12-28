@@ -22,7 +22,7 @@ cassandra-driver==3.29.2
 # ── v2 DataFabric — Iceberg + Object Store ───────────────────────────────────
 # IBM product: watsonx.data lakehouse on IBM COS (S3-compatible)
 # OSS fallback: Apache Iceberg on MinIO
-pyiceberg[s3fs]==0.8.1
+pyiceberg[s3fs]==0.12.0
 pyarrow>=14.0.0,<19.0.0
 boto3==1.38.25              # S3-compatible client for MinIO or IBM COS
 minio==7.2.20               # MinIO Python SDK (OSS / local dev)
