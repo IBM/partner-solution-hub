@@ -1,4 +1,4 @@
-duckdb==1.2.2
+duckdb==1.5.6
 pandas==2.2.3
 faker==37.1.0
 flask>=3.1.3
