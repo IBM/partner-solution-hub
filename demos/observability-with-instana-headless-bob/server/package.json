@@ -21,7 +21,7 @@
       }
     },
     "express": {
-      "body-parser": "1.20.9"
+      "body-parser": "2.4.0"
     }
   }
 }
