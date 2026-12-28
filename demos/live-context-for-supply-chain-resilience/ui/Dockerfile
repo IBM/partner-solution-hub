@@ -29,7 +29,7 @@ COPY images/ ./images/
 RUN npm run build
 
 # ── Stage 2: Production server (nginx) ───────────────────────────────────────
-FROM nginx:1.27-alpine AS production
+FROM nginx:1.31-alpine AS production
 
 # envsubst (part of gettext) replaces $BACKEND_URL in the nginx config at startup.
 RUN apk add --no-cache gettext
