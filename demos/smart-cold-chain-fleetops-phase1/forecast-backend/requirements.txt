@@ -13,7 +13,7 @@ requests>=2.33.0
 pydantic>=2.10.3
 
 # WhatsApp Notifications
-twilio==9.0.0
+twilio==9.14.1
 
 # TTM Model Dependencies
 # Note: PyTorch 2.4+ required by transformers
