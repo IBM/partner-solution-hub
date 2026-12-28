@@ -6,7 +6,7 @@
     "embed": "node embed.js"
   },
   "dependencies": {
-    "@opensearch-project/opensearch": "^2",
+    "@opensearch-project/opensearch": "^3.0.0",
     "@xenova/transformers": "^2",
     "dotenv": "^16",
     "pg": "^8"
