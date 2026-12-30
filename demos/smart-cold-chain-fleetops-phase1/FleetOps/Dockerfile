@@ -2,7 +2,7 @@
 # Multi-stage Docker build for production deployment
 # Builds for AMD64 (OpenShift) from M1 Mac
 
-FROM --platform=linux/amd64 node:18-alpine AS builder
+FROM --platform=linux/amd64 node:26-alpine AS builder
 
 # Set working directory
 WORKDIR /app
@@ -17,7 +17,7 @@ RUN npm install --only=production
 COPY . .
 
 # Production stage
-FROM --platform=linux/amd64 node:18-alpine
+FROM --platform=linux/amd64 node:26-alpine
 
 # Set working directory
 WORKDIR /app

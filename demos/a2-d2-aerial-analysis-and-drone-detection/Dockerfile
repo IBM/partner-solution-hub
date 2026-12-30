@@ -1,5 +1,5 @@
 # ---------- Stage 1: Build React frontend ----------
-FROM --platform=linux/amd64 node:18-slim AS frontend-build
+FROM --platform=linux/amd64 node:26-slim AS frontend-build
 
 WORKDIR /app/frontend
 
@@ -12,7 +12,7 @@ COPY frontend ./
 RUN npm run build
 
 # ---------- Stage 2: Production backend ----------
-FROM --platform=linux/amd64 node:18-slim AS production
+FROM --platform=linux/amd64 node:26-slim AS production
 
 WORKDIR /app
 

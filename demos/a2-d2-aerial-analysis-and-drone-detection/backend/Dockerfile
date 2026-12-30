@@ -1,5 +1,5 @@
 # ---------- Stage 1: Build React frontend ----------
-FROM node:18 AS frontend-build
+FROM node:26 AS frontend-build
 
 WORKDIR /app/frontend
 
@@ -12,7 +12,7 @@ COPY frontend ./
 RUN npm run build
 
 # ---------- Stage 2: Production backend ----------
-FROM node:18 AS production
+FROM node:26 AS production
 
 WORKDIR /app
 

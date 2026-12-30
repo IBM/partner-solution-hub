@@ -1,6 +1,6 @@
 # Agent evaluation demo: React frontend built in stage 1, FastAPI + ADK evaluation framework in stage 2.
 # Build with: docker build --platform linux/amd64 -t agent-evaluation-demo .   (Code Engine builds amd64 natively)
-FROM --platform=$BUILDPLATFORM node:20-slim AS frontend
+FROM --platform=$BUILDPLATFORM node:26-slim AS frontend
 WORKDIR /build
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund

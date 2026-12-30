@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.json ./
 RUN npm ci
@@ -7,7 +7,7 @@ COPY browser ./browser
 COPY public ./public
 RUN npm run build && npm prune --omit=dev
 
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git python3 tini \
     && rm -rf /var/lib/apt/lists/*
 COPY vendor/bobshell-2.0.4.tgz /tmp/bobshell.tgz

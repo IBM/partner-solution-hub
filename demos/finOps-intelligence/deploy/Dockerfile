@@ -2,7 +2,7 @@
 # Optimized for IBM Cloud Code Engine and production deployment
 
 # Stage 1: Build the static assets
-FROM node:20-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
